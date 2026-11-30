@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="《人工智能工具应用实践》期末设计资源中心：题目集 v2.0 全文在线阅读，六题材料包与通用规范下载。">
+<title>期末设计资源中心 · 人工智能工具应用实践</title>
+<style>
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --ink:#1f2937; --soft:#5b6675; --faint:#8a94a3;
+  --primary:#1565c0; --deep:#1a237e; --accent:#00897b; --warn:#b26a00;
+  --line:#e3e9f2; --line-strong:#cbd6e5; --tbl-head:#eaf1fb; --tbl-alt:#f7faff;
+  --shadow:0 10px 34px rgba(28,57,102,.08); --shadow-sm:0 4px 16px rgba(28,57,102,.07);
+  --r:16px; --r-sm:10px;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Segoe UI",system-ui,sans-serif;
+  --serif:"Songti SC","SimSun","Source Han Serif SC",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.68;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
+
+/* ---------- 顶部导航 ---------- */
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head-inner{height:66px;display:flex;align-items:center;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--deep);letter-spacing:.2px;white-space:nowrap}
+.brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#3f8fe0);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 4px 12px rgba(21,101,192,.28)}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--soft);letter-spacing:.4px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{padding:8px 13px;border-radius:8px;font-size:14px;font-weight:600;color:var(--soft);transition:.18s}
+.nav a:hover{background:#eef4fc;color:var(--primary)}
+.nav a.on{color:var(--primary);background:#eaf2fd}
+.head-cta{padding:9px 16px;border-radius:9px;background:var(--primary);color:#fff;font-size:13.5px;font-weight:700;box-shadow:0 4px 12px rgba(21,101,192,.25);transition:.18s;white-space:nowrap}
+.head-cta:hover{background:#0f57ad;transform:translateY(-1px)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:22px;color:var(--deep);cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;overflow:hidden;background:radial-gradient(1100px 380px at 78% -10%,#dcebff 0%,rgba(255,255,255,0) 68%),linear-gradient(180deg,#f9fbff,#f5f7fb);border-bottom:1px solid var(--line)}
+.hero:after{content:"";position:absolute;right:-90px;top:-120px;width:430px;height:430px;border-radius:50%;border:1px solid rgba(21,101,192,.10);box-shadow:0 0 0 60px rgba(21,101,192,.04),0 0 0 120px rgba(21,101,192,.025);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1.55fr 1fr;gap:48px;align-items:center;padding:66px 0 58px}
+.badges{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--soft)}
+.badge.b1{background:#eaf2fd;border-color:#c9def7;color:var(--primary)}
+.badge.b2{background:#e7f6f3;border-color:#bfe6dd;color:#00796b}
+.hero h1{font-size:clamp(30px,4.1vw,46px);line-height:1.28;margin:0 0 16px;color:var(--deep);letter-spacing:-.6px;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero .lead{font-size:16px;color:var(--soft);margin:0 0 26px;max-width:640px}
+.hero .lead strong{color:var(--ink)}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:11px;font-size:14.5px;font-weight:700;transition:.18s;border:1px solid transparent}
+.btn svg{width:17px;height:17px}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 6px 18px rgba(21,101,192,.26)}
+.btn-primary:hover{background:#0f57ad;transform:translateY(-2px)}
+.btn-ghost{background:#fff;color:var(--deep);border-color:var(--line-strong)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);transform:translateY(-2px)}
+.hero-art{position:relative}
+.stack-card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px 22px;transform:rotate(1.3deg)}
+.stack-card .sc-top{display:flex;align-items:center;gap:9px;color:var(--soft);font-size:12.5px;font-weight:700;margin-bottom:14px}
+.stack-card .sc-top i{width:9px;height:9px;border-radius:50%;background:#e0544d;box-shadow:15px 0 0 #e9b64c,30px 0 0 #4fb477;margin-right:36px}
+.stack-card h3{margin:0 0 14px;font-size:17px;color:var(--deep)}
+.mini-row{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;border-radius:9px;background:#f7faff;margin-bottom:7px;font-size:13px}
+.mini-row b{color:var(--primary)}
+.stack-card .sc-foot{margin-top:13px;font-size:11.5px;color:var(--faint);text-align:right}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 14px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat b{display:block;font-size:26px;color:var(--primary);line-height:1.2;font-weight:800}
+.stat span{font-size:12.5px;color:var(--soft);font-weight:600}
+
+/* ---------- 通用区块 ---------- */
+section.block{padding:64px 0}
+section.block.alt{background:#eef3fa;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec-head{margin-bottom:30px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2.2px;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.sec-head h2{font-size:27px;line-height:1.35;margin:0 0 8px;color:var(--deep);letter-spacing:-.3px}
+.sec-head p{margin:0;color:var(--soft);font-size:14.5px;max-width:760px}
+
+/* ---------- 题目卡片 ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm);transition:.2s;display:flex;flex-direction:column}
+.topic:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9def7}
+.topic-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.topic-id{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none;background:linear-gradient(135deg,var(--primary),#4a97e6)}
+.topic[data-dir="数据管理"] .topic-id{background:linear-gradient(135deg,#3f7cc0,#6aa6e0)}
+.topic[data-dir="商务分析"] .topic-id{background:linear-gradient(135deg,#00897b,#38b3a6)}
+.topic[data-dir="金融分析"] .topic-id{background:linear-gradient(135deg,#6a4fb3,#9a7fd6)}
+.topic-dir{font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:.5px}
+.topic h3{margin:0;font-size:17px;color:var(--deep);line-height:1.45;min-height:49px}
+.topic .desc{font-size:13px;color:var(--soft);margin:10px 0 15px;flex:1}
+.topic .facts{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.fact{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;background:#f2f6fc;color:var(--soft)}
+.fact.hard{background:#fff4e6;color:#a35f00}
+.topic .t-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--primary);border-top:1px dashed var(--line-strong);padding-top:13px}
+.topic .t-link:hover{color:#0f57ad}
+.topic .t-link svg{width:15px;height:15px}
+
+/* ---------- 文档阅读器 ---------- */
+.doc-layout{display:grid;grid-template-columns:238px minmax(0,1fr);gap:26px;align-items:start}
+.doc-side{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 16px;box-shadow:var(--shadow-sm)}
+.doc-side h4{margin:0 0 12px;font-size:13px;color:var(--faint);letter-spacing:1.4px}
+.doc-side ol{list-style:none;margin:0;padding:0}
+.doc-side li{margin-bottom:3px}
+.doc-side a{display:block;padding:7px 10px;border-radius:8px;font-size:13px;color:var(--soft);line-height:1.4;transition:.16s}
+.doc-side a:hover{background:#eef4fc;color:var(--primary)}
+.doc-side a.part{font-weight:800;color:var(--deep);margin-top:8px;font-size:12.5px}
+.doc-side a.sub{padding-left:22px;font-size:12.5px}
+.doc-paper{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:38px 44px 46px;min-width:0}
+.doc-paper *{box-sizing:border-box}
+.doc-paper h1{font-size:24px;font-weight:800;color:var(--deep);margin:38px 0 18px;padding-bottom:11px;border-bottom:2px solid var(--primary);line-height:1.4}
+.doc-paper h1:first-child{margin-top:0}
+.doc-paper h2{font-size:19px;font-weight:700;color:var(--primary);margin:30px 0 13px;line-height:1.45}
+.doc-paper h3{font-size:15.5px;font-weight:700;color:var(--deep);margin:22px 0 9px}
+.doc-paper p{font-size:14px;line-height:1.85;margin:0 0 12px;text-align:justify;color:#364152}
+.doc-paper ul,.doc-paper ol{padding-left:1.7em;margin:0 0 14px;font-size:14px;color:#364152}
+.doc-paper li{margin-bottom:5px}
+.doc-paper strong{color:var(--deep);font-weight:700}
+.doc-paper span.em{color:var(--accent);font-weight:700}
+.doc-paper p.caption{font-size:12.5px;color:var(--soft);font-weight:700;margin:18px 0 7px;text-align:left}
+.doc-paper p.note,.doc-paper p.note-warn{font-size:13px;background:#f2f7fd;border-left:4px solid var(--primary);padding:11px 14px;border-radius:0 8px 8px 0;margin:16px 0;color:#364152}
+.doc-paper p.note-warn{background:#fff6e9;border-left-color:#e08a1e}
+.doc-paper table{border-collapse:collapse;width:100%;margin:0 0 18px;font-size:12.6px;line-height:1.55}
+.doc-paper table.t thead th{background:var(--tbl-head);color:var(--deep);font-weight:700;text-align:left;padding:9px 10px;border:1px solid var(--line-strong);font-size:12.6px}
+.doc-paper table.t tbody td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.doc-paper table.t tbody tr:nth-child(even) td{background:var(--tbl-alt)}
+.doc-paper table.t td.c,.doc-paper table.t th.c{text-align:center}
+.doc-paper table.t td.k{font-weight:700;color:var(--deep);background:var(--tbl-head)}
+.doc-paper table.t td.nw{white-space:nowrap}
+.doc-paper table.card td{background:#f7faff;border:1px solid var(--line);padding:14px 16px}
+.doc-paper table.card p{font-size:13px;margin-bottom:5px}
+.doc-banner{display:flex;gap:18px;align-items:flex-start;background:linear-gradient(120deg,#f0f6ff,#f7fbff);border:1px solid #d7e6fa;border-radius:14px;padding:20px 22px;margin-bottom:28px}
+.doc-banner .db-id{width:46px;height:46px;flex:none;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:22px}
+.doc-banner h3{margin:0 0 5px;font-size:17px;color:var(--deep)}
+.doc-banner p{margin:0;font-size:13px;color:var(--soft)}
+.doc-banner .db-meta{margin-left:auto;text-align:right;font-size:12px;color:var(--soft);white-space:nowrap}
+.doc-note{margin-top:24px;font-size:12.5px;color:var(--faint);border-top:1px dashed var(--line-strong);padding-top:14px}
+
+/* ---------- 下载区 ---------- */
+.dl-hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:linear-gradient(120deg,#1a237e,#1565c0);color:#fff;border-radius:var(--r);padding:28px 30px;box-shadow:var(--shadow)}
+.dl-hero h3{margin:0 0 7px;font-size:21px}
+.dl-hero p{margin:0;color:#cfe0f8;font-size:13.5px}
+.dl-hero .btn-ghost{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5);color:#fff}
+.dl-hero .btn-ghost:hover{background:rgba(255,255,255,.22);color:#fff}
+.dl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.dl-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 18px 16px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:9px;transition:.18s}
+.dl-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.dl-card .dlc-top{display:flex;align-items:center;gap:10px}
+.dl-card .dlc-id{width:34px;height:34px;border-radius:9px;background:#eaf2fd;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.dl-card h4{margin:0;font-size:14.5px;color:var(--deep);line-height:1.4}
+.dl-card .dlc-size{font-size:11.5px;color:var(--faint);font-weight:600}
+.dl-card .dlc-desc{font-size:12.5px;color:var(--soft);flex:1}
+.dl-card a{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px;border-radius:9px;background:#eef4fc;color:var(--primary);font-size:13px;font-weight:700;transition:.16s}
+.dl-card a:hover{background:var(--primary);color:#fff}
+.dl-card a svg{width:15px;height:15px}
+
+/* ---------- 说明区 ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow-sm)}
+.guide .g-num{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:13px}
+.guide h3{margin:0 0 10px;font-size:16px;color:var(--deep)}
+.guide p,.guide li{font-size:13px;color:var(--soft)}
+.guide ul{padding-left:1.4em;margin:0}
+.guide li{margin-bottom:6px}
+.redline{background:#fff7f1;border-left:4px solid #e08a1e}
+.redline .g-num{background:#fff0df;color:#b26a00}
+.guide strong{color:var(--ink)}
+
+/* ---------- 页脚 ---------- */
+footer{background:#101a2e;color:#b7c4d8;padding:38px 0 30px;font-size:13px}
+.foot-top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.foot-top h4{color:#fff;margin:0 0 8px;font-size:15px}
+.foot-top p{margin:0;max-width:520px;line-height:1.8}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.foot-links a{color:#9fc4f5}
+.foot-links a:hover{color:#fff;text-decoration:underline}
+.foot-bottom{padding-top:18px;color:#7f8ea6;font-size:12px}
+
+.to-top{position:fixed;right:24px;bottom:24px;width:42px;height:42px;border-radius:12px;background:var(--primary);color:#fff;border:0;cursor:pointer;box-shadow:0 8px 20px rgba(21,101,192,.32);display:none;place-items:center;font-size:18px;z-index:40}
+.to-top.show{display:grid}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;gap:30px;padding:48px 0 40px}
+  .hero-art{max-width:460px}
+  .topic-grid,.dl-grid,.guide-grid{grid-template-columns:repeat(2,1fr)}
+  .doc-layout{grid-template-columns:1fr}
+  .doc-side{position:static;max-height:none}
+}
+@media(max-width:640px){
+  .wrap{width:calc(100% - 28px)}
+  .head-inner{height:60px}
+  .nav{display:none;position:absolute;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 14px;gap:2px}
+  .nav.open{display:flex}
+  .head-cta{display:none}
+  .menu-btn{display:block}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .topic-grid,.dl-grid,.guide-grid{grid-template-columns:1fr}
+  .doc-paper{padding:24px 18px}
+  .doc-paper table{font-size:11.5px;display:block;overflow-x:auto;white-space:nowrap}
+  .dl-hero{grid-template-columns:1fr}
+  section.block{padding:48px 0}
+}
+@media print{
+  .site-head,.hero-art,.actions,.to-top,.dl-hero,.doc-side,.topic-grid,.guide-grid,footer{display:none!important}
+  .doc-layout{display:block}
+  .doc-paper{border:0;box-shadow:none;padding:0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#home"><span class="brand-mark">课</span><span>期末设计资源中心<small>人工智能工具应用实践</small></span></a>
+    <button class="menu-btn" aria-label="菜单">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#home">概览</a>
+      <a href="#topics">六道题目</a>
+      <a href="#document">在线文档</a>
+      <a href="#downloads">资源下载</a>
+      <a href="#guide">交付说明</a>
+    </nav>
+    <a class="head-cta" href="assets/packages/all-materials.zip" download="期末材料包_完整.zip">下载完整资源包</a>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <div class="badges">
+          <span class="badge b1">最终版 v2.0</span>
+          <span class="badge b2">分阶段 · 过程留痕</span>
+          <span class="badge">32 课时 / 5 模块 / 16 次课</span>
+        </div>
+        <h1>《人工智能工具应用实践》<br><em>期末设计</em>资源中心</h1>
+        <p class="lead">六道题目覆盖<strong>数据管理、商务大数据分析、金融大数据分析</strong>三个方向。v2.0 按“分阶段任务 + 过程证据 + 中期变更”重构，强调可核验的专业判断，而非一次性生成。本页提供题目集全文在线阅读与全部材料包下载。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#document">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            在线阅读题目集
+          </a>
+          <a class="btn btn-ghost" href="assets/doc/topic-set-v2.0.docx" download="期末设计题目集_v2.0.docx">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            下载 Word 文档
+          </a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="stack-card">
+          <div class="sc-top"><i></i>交付包结构</div>
+          <h3>学号_姓名_题目编号 /</h3>
+          <div class="mini-row"><span>01_数据</span><b>原始数据 + 清洗脚本</b></div>
+          <div class="mini-row"><span>02_分析</span><b>口径卡 + 计算过程</b></div>
+          <div class="mini-row"><span>03_应用</span><b>单文件 HTML</b></div>
+          <div class="mini-row"><span>04_报告</span><b>结论可追溯</b></div>
+          <div class="mini-row"><span>06_过程</span><b>手算 / 对账 / 纠错</b></div>
+          <div class="sc-foot">过程分 40 + 成果分 60</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>6</b><span>道设计题目</span></div>
+      <div class="stat"><b>3</b><span>个提交阶段</span></div>
+      <div class="stat"><b>40</b><span>分过程证据</span></div>
+      <div class="stat"><b>10</b><span>条命题规则</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="topics">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Six Topics</div>
+      <h2>六道题目 · 按方向任选其一</h2>
+      <p>同一方向两题可二选一，但不建议同时选做后取高者。每题均分三个阶段提交，且必须提交过程证据。点击卡片下方的链接可下载对应题目的完整材料包。</p>
+    </div>
+    <div class="topic-grid">
+      <div class="topic" data-dir="数据管理">
+        <div class="topic-top"><span class="topic-id">A</span><span class="topic-dir">数据管理</span></div>
+        <h3>企业数据资产目录与质量巡检助手</h3>
+        <p class="desc">基于三张业务表搭建离线数据资产目录与质量巡检工具，建立人工问题台账与质量分模型。</p>
+        <div class="facts"><span class="fact">工具 + 治理报告</span><span class="fact">约 2.6 万行</span><span class="fact">24 小时</span><span class="fact hard">中等</span></div>
+        <a class="t-link" href="assets/packages/A.zip" download="A_数据资产目录.zip">下载 A 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="topic" data-dir="数据管理">
+        <div class="topic-top"><span class="topic-id">B</span><span class="topic-dir">数据管理</span></div>
+        <h3>企业指标口径知识库与 RAG 问答助手</h3>
+        <p class="desc">将制度与报表文档整理为结构化指标卡，构建可引用原文、能识别冲突并会拒答的问答助手。</p>
+        <div class="facts"><span class="fact">知识库 + 问答</span><span class="fact">3 份制度文档</span><span class="fact">26 小时</span><span class="fact hard">中等偏上</span></div>
+        <a class="t-link" href="assets/packages/B.zip" download="B_指标口径知识库.zip">下载 B 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="topic" data-dir="商务分析">
+        <div class="topic-top"><span class="topic-id">C</span><span class="topic-dir">商务大数据分析</span></div>
+        <h3>中小零售企业销售经营分析驾驶舱</h3>
+        <p class="desc">清洗多表订单数据，构建可交互驾驶舱，输出五条有证据链、可被推翻、可执行的经营洞察。</p>
+        <div class="facts"><span class="fact">驾驶舱 + 经营报告</span><span class="fact">约 4.8 万行</span><span class="fact">26 小时</span><span class="fact hard">中等</span></div>
+        <a class="t-link" href="assets/packages/C.zip" download="C_销售经营驾驶舱.zip">下载 C 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="topic" data-dir="商务分析">
+        <div class="topic-top"><span class="topic-id">D</span><span class="topic-dir">商务大数据分析</span></div>
+        <h3>全渠道营销投放归因与预算优化助手</h3>
+        <p class="desc">对比多种归因模型，在预算约束下用边际递减响应给出分配建议，并回应评审质疑。</p>
+        <div class="facts"><span class="fact">归因 + 预算方案</span><span class="fact">投放 + 旅程样本</span><span class="fact">28 小时</span><span class="fact hard">中等偏上</span></div>
+        <a class="t-link" href="assets/packages/D.zip" download="D_营销归因.zip">下载 D 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="topic" data-dir="金融分析">
+        <div class="topic-top"><span class="topic-id">E</span><span class="topic-dir">金融大数据分析</span></div>
+        <h3>上市公司财务风险预警与可解释记分卡</h3>
+        <p class="desc">逐字段排查时点泄漏，建立带业务代价阈值的风险分类模型与可解释记分卡。</p>
+        <div class="facts"><span class="fact">模型 + 记分卡</span><span class="fact">80 家 × 3 年</span><span class="fact">32 小时</span><span class="fact hard">较高</span></div>
+        <a class="t-link" href="assets/packages/E.zip" download="E_财务风险.zip">下载 E 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="topic" data-dir="金融分析">
+        <div class="topic-top"><span class="topic-id">F</span><span class="topic-dir">金融大数据分析</span></div>
+        <h3>基金组合业绩归因分析与智能问答助手</h3>
+        <p class="desc">处理分红与拆分口径，完成 CAPM、三因子与 Brinson 归因，构建可引用、会拒答的问答助手。</p>
+        <div class="facts"><span class="fact">归因 + 看板 + 问答</span><span class="fact">5 只基金 × 760 天</span><span class="fact">34 小时</span><span class="fact hard">较高</span></div>
+        <a class="t-link" href="assets/packages/F.zip" download="F_基金归因.zip">下载 F 材料包
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="document">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Full Document</div>
+      <h2>题目集 v2.0 · 在线全文</h2>
+      <p>以下为《人工智能工具应用实践》期末设计题目集 v2.0 全文，含命题规则与评分框架、六道题目、实施核验与答辩三部分。左侧目录可跳转到对应章节。</p>
+    </div>
+    <div class="doc-layout">
+      <aside class="doc-side">
+        <h4>文档目录</h4>
+        <ol>
+          <li><a class="part" href="#sec-1">第一部分　命题规则与评分框架</a></li>
+          <li><a class="sub" href="#sec-1-1">一、为什么重构</a></li>
+          <li><a class="sub" href="#sec-1-2">二、十条命题规则</a></li>
+          <li><a class="sub" href="#sec-1-3">三、反一键完成机制库</a></li>
+          <li><a class="sub" href="#sec-1-4">四、规则的对外表达</a></li>
+          <li><a class="sub" href="#sec-1-5">五、评分结构与红线</a></li>
+          <li><a class="part" href="#sec-2">第二部分　六道题目</a></li>
+          <li><a class="sub" href="#sec-2-1">六、题目 A</a></li>
+          <li><a class="sub" href="#sec-2-2">七、题目 B</a></li>
+          <li><a class="sub" href="#sec-2-3">八、题目 C</a></li>
+          <li><a class="sub" href="#sec-2-4">九、题目 D</a></li>
+          <li><a class="sub" href="#sec-2-5">十、题目 E</a></li>
+          <li><a class="sub" href="#sec-2-6">十一、题目 F</a></li>
+          <li><a class="part" href="#sec-3">第三部分　实施与答辩</a></li>
+          <li><a class="sub" href="#sec-3-1">十二、六题对照与选题</a></li>
+          <li><a class="sub" href="#sec-3-2">十三、过程证据核验</a></li>
+          <li><a class="sub" href="#sec-3-3">十四、答辩追问题库</a></li>
+          <li><a class="sub" href="#sec-3-4">十五、排期与提交节点</a></li>
+        </ol>
+      </aside>
+      <article class="doc-paper" id="doc-paper">
+        <div class="doc-banner">
+          <div class="db-id">文</div>
+          <div>
+            <h3>《人工智能工具应用实践》期末设计题目集</h3>
+            <p>v2.0 重构版 · 教师命题文件 · 含 3 部分 15 章 27 张表</p>
+          </div>
+          <div class="db-meta">编制：2026 年 11 月<br>版本：v2.0（替代 v1.0）</div>
+        </div>
+        <section role="body">
+
+<h1 id="sec-1">第一部分　命题规则与评分框架</h1>
+
+<h2 id="sec-1-1">一、为什么要重构：原题的四个漏洞</h2>
+
+<p class="lead">v1.0 的六道题在方向覆盖、成果形态和评分维度上是完整的，但存在一个共性问题：题面把“做什么”写得足够清楚，却没有为“必须由人判断的部分”留出位置。结果是，把题面、数据和一句“请完成”一起交给 AI 平台，可以产出看起来合格的交付物——页面能打开、报告有结构、图表有数据，甚至结论也像模像样。这种交付物无法区分“学生完成了设计”与“学生完成了复制”。</p>
+
+<p>漏洞不在于题目难度不够，而在于任务链条缺少<strong>依赖判断的关节</strong>。原题是“清洗→计算→出图→写报告”的单向流水线，每一步的输入都是上一步的标准输出，每一步的判定标准又都由题面预先给定。流水线越顺，越适合被一次性生成。v2.0 的改法不是把题变难、加数据、加页数，而是把原本被题面替学生做掉的那部分判断，重新放回题目里。</p>
+
+<p class="caption">表 1　v1.0 题目的结构性漏洞与 v2.0 的对应改法</p>
+<table class="t">
+<thead>
+<tr><th style="width:16%">漏洞</th><th style="width:36%">在 v1.0 题面中的表现</th><th style="width:22%">造成的后果</th><th style="width:26%">v2.0 的改法</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">任务线性</td><td>六题都是单向流水线，步骤之间没有“必须回头改前一步”的环节</td><td>一次生成可覆盖全链路</td><td>拆为三个阶段，阶段之间设变更单与对账，前一步结论可能被后一步推翻</td></tr>
+<tr><td class="k">材料自足</td><td>数据、文档、约束、阈值全部在包内，答案可由材料直接推出</td><td>不需要外部信息，不需要澄清</td><td>引入材料外输入：澄清单、现场观察、评审质疑单、中期增量数据</td></tr>
+<tr><td class="k">标准外置</td><td>口径、阈值、权重由题面指定或“任选并说明”</td><td>学生只做执行，不做决策</td><td>关键参数改为无唯一解，须给备选、选择理由与代价，并做敏感性</td></tr>
+<tr><td class="k">只看终态</td><td>验收只检查最终报告、页面与演示视频</td><td>过程不可见，代做无法识别</td><td>过程证据占 40 分，另设三条红线与现场复现</td></tr>
+</tbody>
+</table>
+
+<p>需要说明的是，重构并没有降低专业要求。六道题的业务场景、数据规模和分析深度保持原样，增加的是<strong>只有真正做过才能拿出的东西</strong>：一份手算台账、一张对账表、一次被自己推翻的结论、一段对变更单的响应记录。这些材料无法由题面推导，也无法由一次性生成补齐。</p>
+
+<h2 id="sec-1-2">二、十条命题规则（内部）</h2>
+
+<p class="lead">以下十条是本题目集的内部命题规则，用于约束出题与改题，不直接写入学生题面。任何一题若不满足其中任意三条以上，视为不合格题目，须退回修改。规则的对外表达方式见第四节。</p>
+
+<p class="caption">表 2　十条命题规则</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">编号</th><th style="width:20%">规则</th><th style="width:44%">含义</th><th style="width:28%">不满足的判定</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">R1</td><td class="k">单点不可生成</td><td>任取一段提示词，最多只能完成本题的某一个阶段，不能完成整题；三个阶段之间存在信息依赖，后一阶段必须使用前一阶段的产物。</td><td>用 300 字以内的提示词可产出可提交成果</td></tr>
+<tr><td class="c">R2</td><td class="k">必须含材料外输入</td><td>至少一个环节的输入不在发放包内，须由学生主动获取：提交澄清单、现场观察、抽样标注、接收评审质疑、领取中期增量数据。</td><td>全部信息可由发放材料闭合推导</td></tr>
+<tr><td class="c">R3</td><td class="k">必须含人工基准</td><td>核心数字必须先在小样本上手工算出，形成黄金样本，再与工具结果对账；差异须逐条解释，不允许“工具算的就是对的”。</td><td>无手算稿或无对账表</td></tr>
+<tr><td class="c">R4</td><td class="k">必须含真实取舍</td><td>至少两个关键参数无唯一正解（口径、阈值、权重、模型形式），学生须写备选、选择理由与代价，并做敏感性分析。</td><td>参数由题面指定且无需论证</td></tr>
+<tr><td class="c">R5</td><td class="k">必须含 AI 失败</td><td>至少三处 AI 初稿的错误被识别并修正，附原文、修正与判断依据。只呈现“AI 一次就对”的记录视为无效。</td><td>AI 记录为清一色成功案例</td></tr>
+<tr><td class="c">R6</td><td class="k">必须含变更响应</td><td>中期下发变更单（口径调整、新增数据、需求变化），下一阶段须重跑并做影响分析，明确指出哪些历史结论被推翻。</td><td>全程只有一版成果</td></tr>
+<tr><td class="c">R7</td><td class="k">必须含现场复现</td><td>答辩现场随机指定条件，学生当场重算或改一条规则，结果须与提交物一致。</td><td>只能解释，不能重算</td></tr>
+<tr><td class="c">R8</td><td class="k">必须含对抗样本</td><td>数据或问题中预埋“专治想当然”的陷阱（跨表矛盾、时点泄漏、复权缺失、样本比例失衡），一次性生成的基线会在这些点上失分。</td><td>数据过于干净，无陷阱</td></tr>
+<tr><td class="c">R9</td><td class="k">过程分不低于 40</td><td>过程证据与判断质量合计不低于 40 分；成品完成度本身不构成通过条件。</td><td>过程分低于 40</td></tr>
+<tr><td class="c">R10</td><td class="k">交付物互相咬合</td><td>报告数字、工具输出、对账表三方必须一致；任一处断裂即扣分，且不得以“四舍五入”解释。</td><td>报告与工具数据不一致</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec-1-3">三、反一键完成机制库 M1—M10</h2>
+
+<p class="lead">十条规则落到操作层，是十种可复用的机制。每道题从中选五至七种组合，组合方式决定题目的抗一次性强度。机制的作用不是增加工作量，而是让“做过”与“没做过”在交付物上留下可区分的痕迹。</p>
+
+<p class="caption">表 3　反一键完成机制库</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">代码</th><th style="width:17%">机制</th><th style="width:30%">作用</th><th style="width:24%">学生必须完成的动作</th><th style="width:21%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td class="k">手工黄金样本</td><td>建立人工基线，使“直接让工具算”失去意义</td><td>在指定小样本上逐笔手算，留存过程草稿</td><td>手算稿（Excel 截图或照片）+ 对账表</td></tr>
+<tr><td class="c">M2</td><td class="k">材料外输入</td><td>引入包外信息，迫使澄清、等待与修订</td><td>提交澄清单 / 现场观察 / 接收质疑并书面回应</td><td>澄清单编号、回复件、观察记录（含时间戳）</td></tr>
+<tr><td class="c">M3</td><td class="k">决策记录</td><td>制造无唯一解的岔路，暴露判断过程</td><td>每条决策写备选、选择、代价与影响</td><td>决策日志不少于 5 条</td></tr>
+<tr><td class="c">M4</td><td class="k">中期变更单</td><td>打破“一次成型”，强制返工</td><td>变更后重跑，做影响分析与结论复核</td><td>v1/v2 差异表 + 被推翻结论清单</td></tr>
+<tr><td class="c">M5</td><td class="k">AI 纠错日志</td><td>要求推翻 AI 初稿，而非照抄</td><td>找出至少 3 处错误并修正</td><td>原文 / 修正 / 依据 三段式记录</td></tr>
+<tr><td class="c">M6</td><td class="k">现场复现</td><td>验证结果确实属于学生</td><td>随机条件下当场重算或改规则</td><td>现场记录表（教师签字）</td></tr>
+<tr><td class="c">M7</td><td class="k">跨工具对账</td><td>阻断“报告与工具两张皮”</td><td>手工、工具、报告三方数字对齐</td><td>对账表，差异逐条解释</td></tr>
+<tr><td class="c">M8</td><td class="k">对抗样本包</td><td>专治“想当然”，惩罚不核查的生成</td><td>在预埋陷阱上不中招并说明发现路径</td><td>陷阱识别表：问题 / 路径 / 证据</td></tr>
+<tr><td class="c">M9</td><td class="k">版本迭代</td><td>强制 v1→v2，每版有明确改进目标</td><td>记录版本目标、改动与遗留问题</td><td>版本说明 + 改动 diff</td></tr>
+<tr><td class="c">M10</td><td class="k">结构化答辩</td><td>追问判断依据，压缩“会说不会做”的空间</td><td>8 分钟内回答 3 个追问并现场指认</td><td>答辩评分表</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec-1-4">四、规则的对外表达：从“防 AI”到“过程留痕”</h2>
+
+<p class="lead">内部规则不写进学生题面，一是避免把考核变成对抗，二是避免学生把精力放在“绕过检测”而不是“把事做对”。同一要求改用教学语言表达：不说“防止 AI 一键生成”，而说“分阶段提交”“须先手算小样本”“须响应变更单”。要求不变，语气从审查变为规范。</p>
+
+<p class="caption">表 4　内部规则与学生题面表述的对应关系</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">规则</th><th style="width:52%">学生题面写法（示例）</th><th style="width:38%">教学理由</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">R1</td><td>本题分三个阶段提交，每阶段单独评分；后一阶段须使用前一阶段的产物，不得重做</td><td>把长任务拆成可反馈的节点</td></tr>
+<tr><td class="c">R2</td><td>涉及口径不明的字段，须先提交澄清单，收到回复后方可定稿</td><td>还原真实数据工作中的确认流程</td></tr>
+<tr><td class="c">R3</td><td>核心指标须先手算不少于 30 行（或 3 个样本），并与工具结果对账</td><td>建立对计算结果的判断力</td></tr>
+<tr><td class="c">R4</td><td>口径与阈值由你确定，须说明备选方案、选择理由与代价</td><td>训练可辩护的专业判断</td></tr>
+<tr><td class="c">R5</td><td>提交 AI 使用与修正记录，说明哪些输出未被采纳及原因</td><td>把 AI 当协作者而非代笔</td></tr>
+<tr><td class="c">R6</td><td>第 3 周发放变更单，须在 5 个工作日内完成影响分析并更新成果</td><td>模拟需求变更下的返工能力</td></tr>
+<tr><td class="c">R7</td><td>答辩现场随机抽取一项结果，请在 10 分钟内复算并解释</td><td>确认成果归属与理解深度</td></tr>
+<tr><td class="c">R10</td><td>报告中每个数字须能由提交的工具或计算表复现</td><td>保证结论可追溯</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec-1-5">五、统一评分结构与三条红线</h2>
+
+<p class="lead">六道题采用同一评分骨架：过程证据 40 分，成果质量 60 分。各题在此骨架上按方向特点调整二级维度与权重，但过程分不得低于 40，且“正确性”类分值不得低于 20。评分时先核过程，再看成果；过程缺失不因成果漂亮而补分。</p>
+
+<p class="caption">表 5　统一评分结构</p>
+<table class="t">
+<thead>
+<tr><th style="width:14%">类别</th><th style="width:24%">二级维度</th><th style="width:8%">分值</th><th style="width:54%">核验要点</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">过程证据<br>40 分</td><td>阶段交付</td><td class="c">12</td><td>三个阶段均按时提交；后一阶段确以前一阶段产物为基础，不是重做</td></tr>
+<tr><td class="k"></td><td>决策与理由</td><td class="c">10</td><td>不少于 5 条决策，含备选、选择、代价；至少 2 条做过敏感性检验</td></tr>
+<tr><td class="k"></td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处错误被识别并修正，判断依据可复核</td></tr>
+<tr><td class="k"></td><td>变更响应</td><td class="c">10</td><td>变更后重跑；明确指出被推翻的历史结论；差异可解释</td></tr>
+<tr><td class="k">成果质量<br>60 分</td><td>正确性</td><td class="c">25</td><td>核心数字与教师基准一致；规则、公式、口径可复算</td></tr>
+<tr><td class="k"></td><td>深度与论证</td><td class="c">20</td><td>结论有证据链；区分事实、推断与假设；有反证或稳健性检验</td></tr>
+<tr><td class="k"></td><td>规范与表达</td><td class="c">15</td><td>可运行、可复现、文档齐全；报告结构清晰，不夸大</td></tr>
+</tbody>
+</table>
+
+<table class="card">
+<tbody><tr><td>
+<p><strong>三条红线（触发任一，本题按对应上限计分）</strong></p>
+<p>① 未提交人工黄金样本与对账表：本题不超过 60 分。</p>
+<p>② 未提交 AI 使用与修正记录：本题不超过 60 分。</p>
+<p>③ 报告核心数字无法用提交的工具或计算表复现：本题不及格。</p>
+<p>另：现场复现失败且无法解释原因，按学术不端流程处理，不适用补考。</p>
+</td></tr></tbody>
+</table>
+
+</section>
+
+<section role="body">
+
+<h1 id="sec-2">第二部分　六道题目</h1>
+
+<h2 id="sec-2-1">六、题目 A｜企业数据资产目录与质量巡检助手</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>数据管理（数据标准、数据质量、元数据与血缘）</td></tr>
+<tr><td>题目类型</td><td>工具开发 + 治理报告</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3 周，三个阶段分别在第 1、2、3 周末提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（代码生成、批量文件处理、文档生成），配合 Excel/WPS 或 Python</td></tr>
+<tr><td>对应课程模块</td><td>第 5 课表格清洗与公式复核；第 9 课知识库与检索；第 13 课 AI IDE；第 14 课工程护栏与 Hook</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M2 材料外输入、M3 决策记录、M4 中期变更、M5 AI 纠错、M6 现场复现、M8 对抗样本</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>一家中型零售企业的客户、商品、订单数据分别来自 CRM、商品中心与交易系统。三个系统由不同团队在不同年份建设，字段命名、日期格式、渠道取值与必填约束都不统一。业务部门每月做报表前要手工“对数”，一次对不上就要来回确认两天。</p>
+
+<p>企业决定先做一次轻量级的数据资产盘点与质量评估，为后续 BI 建设打底。你扮演数据治理专员，基于三张原始表与业务方留下的沟通记录，搭建一个可离线运行的“数据资产目录 + 质量巡检”工具，并提交治理报告。企业没有现成的数据字典，也没有人说得清每个字段的准确定义——这正是你要解决的问题。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜摸底与人工基准。</strong>阅读三张表与《业务方沟通记录》，判断每张表的粒度、候选主键与表间关系。从订单表随机抽取 40 行（使用教师指定的随机种子，保证可复核），在 Excel 中逐行逐列判断是否存在空值、重复、孤儿外键、格式不一致、金额异常、时间倒挂六类问题，形成人工问题台账。同时为 12 个关键字段写下业务含义假设，每个假设须附支持它的样本行号；对沟通记录中与数据不符的说法，须用数据反证并记录。</p>
+
+<p><strong>阶段二（第 2 周）｜规则化与对账。</strong>在人工台账基础上设计不少于 8 条质量规则，覆盖完整性、唯一性、有效性、一致性、参照完整性与及时性，并把规则实现为可重复执行的脚本或公式。将机器巡检结果与人工台账逐条比对，形成对账表，分别统计命中、漏报与误报，并解释每一处差异。随后建立 0—100 的质量分模型，说明各维度权重来源，并做一次权重敏感性分析（单一维度权重上下调整 10 个百分点，观察总分变化）。</p>
+
+<p><strong>阶段三（第 3 周）｜变更响应与交付。</strong>第 3 周发放变更单：新增一张退款表、客户表新增两个字段、渠道枚举改名。你需要在 5 个工作日内扩展血缘关系与至少两条新规则，重跑巡检，输出 v1 与 v2 的差异，并明确说明哪些历史结论被推翻。最后完成资产目录界面、治理报告与演示，并参加现场复现。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 6　题目 A 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>指定随机种子抽取 40 行，六类问题须逐行判断；问题分布在行间不连续，无法靠规律猜测</td><td>在 Excel 中逐行标注并截图，写明每类问题的判定依据</td><td>40 行 × 6 类手算台账 + 与脚本结果的对账表</td></tr>
+<tr><td class="c">M2</td><td>沟通记录只覆盖部分字段，且含 3 处与数据不符的说法；其余字段须提交澄清单，教师按编号回复 3 条</td><td>提出不少于 5 条澄清问题；收到回复后修订字典并标注依据</td><td>澄清单编号、回复件、字典修订记录</td></tr>
+<tr><td class="c">M3</td><td>表粒度、主键选择、渠道枚举映射、质量分权重、严重级别定义均无标准答案</td><td>每条决策写备选方案、选择理由与代价</td><td>决策日志不少于 5 条，含权重敏感性表</td></tr>
+<tr><td class="c">M8</td><td>12 个预埋问题中有 4 个只能靠跨表比对发现：孤儿外键、订单金额与明细合计不符、退款晚于订单、渠道改名后的历史映射断裂</td><td>说明每个跨表问题的发现路径，不能只报结果</td><td>陷阱识别表：问题 / 发现路径 / 证据行号</td></tr>
+<tr><td class="c">M4</td><td>第 3 周新增退款表与两个字段，渠道枚举改名导致历史值失配</td><td>扩展血缘与两条新规则；重跑并做影响分析</td><td>v1/v2 差异表 + 被推翻结论清单</td></tr>
+<tr><td class="c">M5</td><td>AI 生成的字段含义倾向于“按字面猜”，且常把枚举值当成自由文本</td><td>找出不少于 3 处与数据不符的解释并修正</td><td>AI 纠错日志（原文 / 修正 / 依据）</td></tr>
+<tr><td class="c">M6</td><td>现场随机指定 1 个字段与 1 类问题</td><td>10 分钟内写出 1 条规则并运行，结果可解释</td><td>现场记录表（教师签字）</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 5 课 表格清洗：</strong>缺失、重复、异常值的识别与处理策略；公式复核方法。</li>
+<li><strong>第 9 课 知识库与检索：</strong>把字段含义、规则说明做成可检索的语义索引，支撑目录页的搜索。</li>
+<li><strong>第 13 课 AI IDE：</strong>生成 CSV 检查器与单文件工具，理解生成代码的边界与调试方式。</li>
+<li><strong>第 14 课 工程护栏：</strong>把质量规则做成可重复执行的校验，用 Hook 在提交前拦截不合格数据。</li>
+<li><strong>平台能力：</strong>WorkBuddy 的代码生成、批量文件处理与报告生成；不要求使用特定编程语言。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 7　题目 A 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>人工问题台账（40 行）、12 个字段含义假设与证据、澄清单、决策日志 v1</td><td class="c">6 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>8 条以上质量规则的实现、机器巡检结果、对账表、质量分模型与敏感性表、目录页 v1</td><td class="c">10 小时</td></tr>
+<tr><td class="c">S3</td><td>第 3 周末</td><td>变更后 v2 工具与目录、数据字典（30 字段 × 7 属性）、治理报告（6—10 页）、演示视频（5 分钟）、AI 使用与纠错记录</td><td class="c">8 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 8　题目 A 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>人工台账</td><td class="c">12</td><td>40 行全部标注；教师抽 10 行复核，问题类型判定一致率不低于 85%；每类问题有判定依据说明</td></tr>
+<tr><td class="c">过程</td><td>决策与理由</td><td class="c">10</td><td>不少于 5 条决策，含备选、选择、代价；权重敏感性表完整，改权重后分数可复算</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处错误，附原文、修正与判断依据；错误本身合理（不是刻意凑数）</td></tr>
+<tr><td class="c">过程</td><td>变更响应</td><td class="c">10</td><td>v2 覆盖退款表与两个新字段；新增至少 2 条规则；明确列出被推翻的结论及原因</td></tr>
+<tr><td class="c">成果</td><td>检出与误报</td><td class="c">20</td><td>12 个预埋问题检出不少于 10 个；误报不超过 3 条；抽查 5 条可在源表按行号定位</td></tr>
+<tr><td class="c">成果</td><td>对账一致性</td><td class="c">10</td><td>机器结果与人工台账的差异逐条解释；无“未解释差异”；漏报与误报分开统计</td></tr>
+<tr><td class="c">成果</td><td>数据字典</td><td class="c">10</td><td>30 个字段 × 7 项属性齐全；抽查 5 个字段含义与样本一致且有证据；待确认字段标注清晰</td></tr>
+<tr><td class="c">成果</td><td>工具与目录</td><td class="c">10</td><td>离线双击或一条命令启动；按主题域、表、字段检索可用；血缘关系与 v2 一致</td></tr>
+<tr><td class="c">成果</td><td>治理报告</td><td class="c">10</td><td>3 条整改建议按影响排序，含量化影响估算与估算口径；结论不夸大</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：中等。总工时约 24 小时，其中数据剖析与手算 6 小时、规则与对账 10 小时、变更与报告 8 小时。适合作为数据管理方向的基础题。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>只做单机离线工具与静态报告；不接入真实企业系统，不做权限管理与实时调度。</li>
+<li>不得修改「90_原始数据/」中的原始文件，清洗结果另存。</li>
+<li>不得编造字段含义或质量问题；无法判断时标注“待确认”并写明已尝试的验证方式。</li>
+<li>不得跳过手算直接采信工具结果；不得只提交最终报告而不提交阶段产物。</li>
+<li>报告中的每个数字须能由提交的工具或计算表复现，不接受“约为”“大致”类表述。</li>
+</ul>
+<h2 id="sec-2-2">七、题目 B｜企业指标口径知识库与 RAG 问答助手</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>数据管理（数据标准、元数据、版本治理）</td></tr>
+<tr><td>题目类型</td><td>知识库建设 + 问答应用 + 评测报告</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3 周，三个阶段分别在第 1、2、3 周末提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（文档解析、知识库、应用生成），可配合本地模型或课程提供的接口</td></tr>
+<tr><td>对应课程模块</td><td>第 7 课 BI 口径卡；第 9 课 RAG 与知识库；第 10 课低代码问答智能体；第 11 课 AgentOps 与评测；第 14 课护栏与拒答</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M2 材料外输入、M3 决策记录、M4 中期变更、M5 AI 纠错、M8 对抗样本、M10 结构化答辩</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>启明零售集团的财务部、运营部、销售部与会员中心各自维护报表。同一个指标在不同部门的报表里名称相同、口径不同：有的含税、有的不含税；有的按订单数、有的按客户数；活跃客户有的按 90 天、有的按 365 天。每月经营会前，分析师要花两三天“对数”，新同事更是不知道应该信哪一版。</p>
+
+<p>集团决定先治理高频指标：把制度文件、报表说明与指标手册整理成结构化的指标卡，再做一个能引用原文、能识别冲突、会拒答的问答助手。你扮演数据标准专员。三份文档不是同一时间写的，也不完全一致——哪一份为准、以哪一天为界、冲突怎么裁，需要你判断并留下依据。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜人工建卡与冲突识别。</strong>通读三份文档，先手工建立 10 张指标卡作为黄金样本：名称、别名、主题域、业务定义、计算公式、统计口径、数据源、责任人、版本、生效日期、关联报表、原文位置。每张卡须标注原文段落编号。随后列出文档间的冲突：同名不同义、同义不同名、公式不一致、版本生效日期交叉、已作废但仍被引用。对每类冲突写出你的裁定原则（如时间优先、权威优先、就新优先），并说明该原则在什么情况下会失效。</p>
+
+<p><strong>阶段二（第 2 周）｜批量抽取、建库与应用。</strong>用 AI 批量抽取剩余指标，与手工的 10 张卡做字段级比对，统计抽取准确率并定位失败模式（AI 常漏“例外条款”、漏“版本生效日期”、把别名当独立指标）。完成知识库的切分、索引与检索，支持按主题域、部门、版本过滤。构建可本地运行的问答应用：回答须引用指标卡编号与原文段落；知识库未覆盖、口径冲突或问题歧义时，必须拒答或追问。第 2 周末教师发放 10 道暗题，学生不可见答案，跑完后提交原始输出。</p>
+
+<p><strong>阶段三（第 3 周）｜变更响应与答辩。</strong>发放变更单：一个指标的计算公式调整，另一个指标作废。你需要在 5 个工作日内完成重建，并输出影响清单——哪些指标卡需要改版本、哪些关联报表受影响、哪些历史问答的答案会变。最后补全 30 题自建评测集，参加现场答辩：随机抽 3 个问题，须当场在文档中翻到引用段落。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 9　题目 B 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>先手工建 10 张卡，且必须标注原文段落；AI 批量抽取在手工卡之后进行</td><td>逐段阅读并定位，卡片须能翻回原文核对</td><td>10 张手工卡 + 与 AI 抽取结果的字段级比对表</td></tr>
+<tr><td class="c">M2</td><td>5 封 owner 邮件只覆盖部分冲突，其中 2 封与文档矛盾、1 封说明某版本已作废；剩余歧义须提交澄清单，教师按编号回复 2 条</td><td>提出澄清单；对邮件与文档的矛盾做裁定并写明依据</td><td>澄清单、邮件引用编号、裁定记录</td></tr>
+<tr><td class="c">M3</td><td>冲突裁定原则、作废版本识别、拒答边界、切分粒度均无唯一解</td><td>每条决策写备选、选择与失效条件</td><td>决策日志不少于 5 条</td></tr>
+<tr><td class="c">M8</td><td>10 道暗题含 4 道跨版本冲突、3 道超范围、3 道需要引用两处以上原文</td><td>在不可见答案的条件下作答，不得事后调整题目</td><td>暗题原始输出（带时间戳）</td></tr>
+<tr><td class="c">M4</td><td>第 3 周调整 1 个公式、作废 1 个指标</td><td>重建索引，输出受影响指标卡、报表与问答清单</td><td>变更影响清单 + v1/v2 卡版本对比</td></tr>
+<tr><td class="c">M5</td><td>AI 抽取普遍漏例外条款与生效日期，且会把别名拆成独立指标</td><td>找出不少于 3 类失败模式并给出修正规则</td><td>AI 纠错日志 + 失败模式统计</td></tr>
+<tr><td class="c">M10</td><td>现场问 3 题，其中 1 题故意问文档中不存在但名称相近的指标</td><td>当场翻到引用段落，或明确说明“文档未定义”</td><td>答辩记录表（教师签字）</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 7 课 BI 口径卡：</strong>指标定义的结构化表达，分子分母、统计范围与数据源的写法。</li>
+<li><strong>第 9 课 RAG 与知识库：</strong>切分策略、元数据过滤、检索召回与引用绑定。</li>
+<li><strong>第 10 课 低代码问答智能体：</strong>用平台能力组装问答流程，理解提示词与检索的配合。</li>
+<li><strong>第 11 课 AgentOps 与评测：</strong>构建评测集、定义准确率与引用命中率、分析失败样本。</li>
+<li><strong>第 14 课 护栏：</strong>拒答规则、引用校验、超范围识别。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 10　题目 B 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>10 张手工指标卡（含原文定位）、冲突清单与裁定原则、澄清单、决策日志 v1</td><td class="c">8 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>40 张以上指标卡、知识库结构与索引、问答应用 v1、字段级抽取比对表、暗题原始输出</td><td class="c">11 小时</td></tr>
+<tr><td class="c">S3</td><td>第 3 周末</td><td>变更后 v2 库与应用、影响清单、30 题评测集与结果、8—10 页报告、演示视频、AI 使用与纠错记录</td><td class="c">7 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 11　题目 B 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>手工卡与比对</td><td class="c">10</td><td>10 张卡均标原文段落，教师抽 5 张可翻回核对；字段级比对表含准确率与失败模式</td></tr>
+<tr><td class="c">过程</td><td>冲突裁定</td><td class="c">10</td><td>冲突清单不少于 8 条；每条有裁定结论与依据；作废版本被识别且未被引用</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 类失败模式，附原文、修正与判断依据；统计口径明确</td></tr>
+<tr><td class="c">过程</td><td>变更响应</td><td class="c">12</td><td>改后 1 次重建内同步；影响清单覆盖指标卡、报表、问答三类；旧版本可追溯</td></tr>
+<tr><td class="c">成果</td><td>指标卡完整性</td><td class="c">15</td><td>不少于 40 张，12 项必填属性齐全；重名 0、别名冲突 0；抽查 5 张公式与原文一致</td></tr>
+<tr><td class="c">成果</td><td>检索与引用</td><td class="c">15</td><td>回答均含卡编号与原文段落；引用命中率 100%；无引用不得给结论</td></tr>
+<tr><td class="c">成果</td><td>暗题准确率</td><td class="c">15</td><td>10 道暗题答对不少于 7 道；冲突题须指出冲突而非二选一硬答</td></tr>
+<tr><td class="c">成果</td><td>拒答与澄清</td><td class="c">8</td><td>超范围题全部拒答；歧义题全部追问或说明冲突；拒答理由具体，不用统一话术</td></tr>
+<tr><td class="c">成果</td><td>应用与体验</td><td class="c">7</td><td>本地启动可用；平均响应不超过 8 秒；错误有友好提示</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：中等偏上。总工时约 26 小时，其中阅读与手工建卡 8 小时、建库与应用 11 小时、变更与报告 7 小时。适合数据管理方向中希望做出“可审计”作品的学生。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>只处理发放的三份文档与五封邮件，不做互联网爬取，不引入外部指标定义。</li>
+<li>不做多租户权限、不做通用大模型评测，只围绕给定指标域。</li>
+<li>不得先看暗题再调整知识库；暗题须在收到后 48 小时内完成首轮作答并留存时间戳。</li>
+<li>不得用“根据文档”这类泛化表述代替引用，必须给卡编号与段落。</li>
+<li>不得在指标卡中自行发明原文没有的口径；需要补充时单列“建议口径”并与原文口径分开标注。</li>
+</ul>
+
+<h2 id="sec-2-3">八、题目 C｜中小零售企业销售经营分析驾驶舱</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>商务大数据分析（指标体系、多维分析、经营洞察）</td></tr>
+<tr><td>题目类型</td><td>数据分析 + 可视化驾驶舱 + 经营报告</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3 周，三个阶段分别在第 1、2、3 周末提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（表格清洗、数据分析、单文件应用生成），配合 Excel/WPS 或 Python</td></tr>
+<tr><td>对应课程模块</td><td>第 5 课表格清洗；第 6 课自然语言数据分析；第 7 课 BI 口径卡与经营报告；第 13 课 AI IDE 生成单文件应用</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M2 材料外输入、M3 决策记录、M4 中期变更、M5 AI 纠错、M6 现场复现、M7 跨工具对账、M8 对抗样本</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>禾木生活是一家拥有 6 家门店、3 个销售渠道的生活方式零售企业。过去两年门店数量没有增加，整体销售却在增长，管理层说不清增长来自哪里、哪些店在掉队、哪些品类值得加码。每月经营会前，运营助理要用 Excel 拼两天报表，口径还不统一：有的报表把退款算进销售额，有的不算；访客下单算不算客户，各人说法不同。</p>
+
+<p>你扮演企业的数据分析师。除了订单、客户、商品、门店数据，你还需要到店里看一眼——数据能告诉你“发生了什么”，但“为什么”往往在货架、动线和店员的一句话里。最终交付一个可交互的经营驾驶舱，以及 5 条有证据、可被推翻、可执行的经营洞察。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜口径与人工基准。</strong>选取 2025 年 3 月、1 家门店，用 Excel 逐笔算出该店该月的 GMV、净销售额、客单价、退款率四个数字，保留计算过程截图。基于这次手算，写出 8 个核心指标的口径卡 v1，必须明确四件事：退款与取消订单如何影响分子分母、访客订单（无客户编号）是否计入客户数、门店改名后历史归属如何处理、跨月退款的归属月份。完成一次不少于 30 分钟的门店现场观察，或在教师指定的评价平台上采集不少于 20 条带时间戳的评价，提炼 3 条关于“为什么”的假设。</p>
+
+<p><strong>阶段二（第 2 周）｜驾驶舱与对账。</strong>完成数据清洗并说明每条规则的理由；构建驾驶舱，支持日期、门店、渠道、品类四类筛选联动，不少于 6 个图表与 1 张明细表。将驾驶舱输出的四个核心数字与阶段一的手算结果对账，差异须解释到具体订单行。输出 5 条洞察，每条按“现象—证据—原因假设—行动建议—预期影响”组织，并附证伪条件：如果某个替代解释成立，这条洞察就不成立。至少检验 1 条并如实记录被推翻的过程。</p>
+
+<p><strong>阶段三（第 3 周）｜变更响应与现场。</strong>发放变更单：补充 3 个月数据（含 1 个新渠道、1 家闭店）、退款归属口径调整。你需要在 5 个工作日内重跑，输出“结论稳定性表”——哪些结论加强、哪些减弱、哪些反转。现场答辩时随机给出一个筛选组合，须在 1 分钟内报出该切片的 3 个数字，并说明与上月对比的方向。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 12　题目 C 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>指定 2025 年 3 月、指定门店，逐笔手算 4 个指标</td><td>在 Excel 中逐单核对，保留公式与截图</td><td>手算工作簿截图 + 4 个基准数字</td></tr>
+<tr><td class="c">M2</td><td>须完成 30 分钟门店观察或采集 20 条带时间戳评价，提炼 3 条假设，其中至少 1 条回到数据后被否定</td><td>记录观察时间、地点、现象；对每条假设做数据检验</td><td>观察记录或评价截图（含时间戳）+ 假设检验表</td></tr>
+<tr><td class="c">M3</td><td>退款归属、访客订单、门店改名、取消订单是否计入，均无标准答案</td><td>每个口径写备选、选择、对指标的影响方向与幅度</td><td>口径卡 8 张 + 决策日志，含影响测算</td></tr>
+<tr><td class="c">M8</td><td>预埋：门店改名（同店不同名）、中途闭店、访客订单、负数量退货、跨年数据、新渠道上线</td><td>说明每个陷阱的发现路径与处理方式</td><td>陷阱识别表 + 对应清洗规则</td></tr>
+<tr><td class="c">M7</td><td>4 个核心数字须三方一致：手算、驾驶舱、报告</td><td>建对账表，差异定位到订单行</td><td>对账表（含差异原因）</td></tr>
+<tr><td class="c">M4</td><td>第 3 周补 3 个月数据、新增渠道、1 家闭店、退款口径调整</td><td>重跑并输出结论稳定性表</td><td>v1/v2 结论对照表 + 反转结论说明</td></tr>
+<tr><td class="c">M5</td><td>AI 生成的洞察常把相关当因果，且忽略退款与访客订单</td><td>找出不少于 3 处逻辑或口径错误</td><td>AI 纠错日志</td></tr>
+<tr><td class="c">M6</td><td>现场随机筛选组合，1 分钟内报数</td><td>当场操作驾驶舱并解释方向</td><td>现场记录表</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 5 课 表格清洗：</strong>多表关联、重复与异常识别、退款与取消的处理。</li>
+<li><strong>第 6 课 自然语言数据分析：</strong>用自然语言驱动分组聚合与对比，理解生成结果的可信边界。</li>
+<li><strong>第 7 课 BI 与经营报告：</strong>指标口径卡、经营分析的叙事结构、结论与建议的写法。</li>
+<li><strong>第 13 课 AI IDE：</strong>生成单文件交互应用，处理筛选联动与图表渲染。</li>
+<li><strong>平台能力：</strong>WorkBuddy 的数据分析、图表生成与报告撰写；图表库可本地引入。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 13　题目 C 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>4 个指标的手算工作簿、8 张口径卡 v1、门店观察或评价记录、3 条假设、决策日志 v1</td><td class="c">7 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>清洗后数据与规则说明、驾驶舱 v1、对账表、5 条洞察（含证伪条件）、假设检验表</td><td class="c">11 小时</td></tr>
+<tr><td class="c">S3</td><td>第 3 周末</td><td>变更后 v2 驾驶舱、结论稳定性表、8—12 页经营报告、一页纸摘要、演示视频、AI 使用与纠错记录</td><td class="c">8 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 14　题目 C 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>人工基准</td><td class="c">12</td><td>4 个数字有逐笔计算过程；与驾驶舱一致（计数误差 0，比率误差不超过 0.2 个百分点）</td></tr>
+<tr><td class="c">过程</td><td>口径决策</td><td class="c">10</td><td>4 类口径问题均给出选择与影响测算；改口径后核心指标变化可复算</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处，含因果误判或口径遗漏；修正后结论有变化说明</td></tr>
+<tr><td class="c">过程</td><td>变更响应</td><td class="c">10</td><td>结论稳定性表覆盖全部 5 条洞察；反转结论有原因说明</td></tr>
+<tr><td class="c">成果</td><td>驾驶舱</td><td class="c">18</td><td>本地打开可用；4 类筛选全部联动；6 图 1 表数据正确；无空白、错位、报错</td></tr>
+<tr><td class="c">成果</td><td>分析深度</td><td class="c">12</td><td>时间、门店、渠道、品类、客户五维中至少完成四维；RFM 或 cohort 至少完成一种</td></tr>
+<tr><td class="c">成果</td><td>洞察与证伪</td><td class="c">15</td><td>5 条洞察含完整证据链；至少 2 条非显而易见；每条有证伪条件；被推翻的结论如实保留</td></tr>
+<tr><td class="c">成果</td><td>报告与表达</td><td class="c">15</td><td>数字可追溯；图表清晰；结论不夸大；8—12 页且一页纸摘要可用</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：中等。总工时约 26 小时，其中口径与手算 7 小时、驾驶舱与洞察 11 小时、变更与报告 8 小时。数据分析基础一般的学生也可完成，但拿高分需要在洞察质量上投入。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>以历史数据分析与决策支持为主，不做实时接入、不做线上部署。</li>
+<li>机器学习预测可作为加分尝试，但不计入基本分，且不得替代因果论证。</li>
+<li>门店观察不得拍摄顾客面部，不得记录可识别个人信息；评价采集须遵守平台规则。</li>
+<li>不得用“行业经验”替代数据证据；每条洞察必须能指到具体切片。</li>
+<li>不得只交最终报告：口径卡、手算稿、对账表、假设检验表均为必交项。</li>
+</ul>
+<h2 id="sec-2-4">九、题目 D｜全渠道营销投放归因与预算优化助手</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>商务大数据分析（营销分析、归因、预算决策）</td></tr>
+<tr><td>题目类型</td><td>归因建模 + 预算优化 + 看板与决策摘要</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3 周，三个阶段分别在第 1、2、3 周末提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（数据清洗、统计计算、页面生成），配合 Excel/WPS 或 Python</td></tr>
+<tr><td>对应课程模块</td><td>第 6 课自然语言数据分析；第 7 课 BI 与经营报告；第 13 课 AI IDE；第 14 课工程护栏与结果校验</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M2 材料外输入、M3 决策记录、M4 中期变更、M5 AI 纠错、M6 现场复现、M8 对抗样本</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>澜图家居在过去 6 个月向搜索广告、信息流、社交种草、邮件营销四个渠道投放。市场部一直用平台报表的 last-click ROI 评估渠道，结论是搜索广告回报最高、社交种草“只花钱不产出”。但社交投放之后，品牌搜索量与自然流量明显上升，团队怀疑 last-click 低估了社交的辅助作用。</p>
+
+<p>下季度预算即将确定。你扮演增长分析师，基于日粒度投放数据、用户旅程样本、活动日历与 A/B 测试结果，完成多模型归因，并在总预算不变、各渠道有上下限的约束下给出分配建议。这里没有“唯一正确”的归因模型——重要的是你知道自己选了哪一种、为什么选、以及换一种会差多少。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜指标与实验有效性。</strong>选取 1 周、4 个渠道，用 Excel 手工算出 CTR、CPC、CVR、CPA、ROAS，保留计算过程。对 A/B 数据先做样本比例检查（SRM），判断实验组与对照组的样本量是否符合预期比例——如果失衡，后续显著性结论须降级并说明原因。列出你在数据中发现的所有异常（零消耗、缺失收入、重复记录、异常转化），对每一类写出处理方式与可能引入的偏差方向。</p>
+
+<p><strong>阶段二（第 2 周）｜多归因与预算模拟。</strong>实现 last-click、线性、位置加权三种模型，并自行设计第四组权重（不得直接沿用 40/20/40，须说明依据）。验证各模型归因收入合计与总收入一致，比较渠道贡献差异并解释差异来源。预算优化须使用边际递减的响应假设（饱和曲线），不得线性外推；给出三组弹性假设下的分配方案与预计增量收入，并说明哪一组假设最不可靠。构建看板，支持渠道、时间、指标切换。</p>
+
+<p><strong>阶段三（第 3 周）｜变更、质疑与决策摘要。</strong>发放变更单：某渠道 CPM 上涨 18%，同时新增一个渠道的 30 天数据。你需要在 5 个工作日内重算并说明预算建议如何变化。第 3 周另发放一份《评审质疑单》（1 条，由教师从题库随机抽取），须在 48 小时内提交不超过 1 页的书面回应，并体现在最终报告中。现场答辩时给定 10 万元增量预算，须口算方向性分配并说明依据。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 15　题目 D 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>指定 1 周 × 4 渠道，手工算 5 个指标，数据含零消耗与缺失收入</td><td>逐日逐渠道计算，保留公式与中间值</td><td>手算工作簿截图 + 20 个基准数字</td></tr>
+<tr><td class="c">M2</td><td>第 3 周发放评审质疑单，题目从题库随机抽取，学生不可预知</td><td>48 小时内提交书面回应，并修订报告</td><td>质疑单编号 + 回应稿 + 报告修订痕迹</td></tr>
+<tr><td class="c">M3</td><td>归因模型选择、位置权重、饱和曲线形式、弹性假设均无唯一解</td><td>每组参数写备选、选择理由、对结论的影响幅度</td><td>决策日志不少于 5 条 + 三组弹性对照表</td></tr>
+<tr><td class="c">M8</td><td>预埋：1 组 A/B 样本比例失衡、若干零消耗日、缺失收入、跨设备导致的部分转化未观测</td><td>先做 SRM 再谈显著性；说明未观测转化的偏差方向</td><td>SRM 检验记录 + 偏差方向说明</td></tr>
+<tr><td class="c">M4</td><td>第 3 周 CPM 上涨 18%、新增 1 个渠道 30 天数据</td><td>重算指标与预算，输出建议变化对照</td><td>v1/v2 预算方案对照表</td></tr>
+<tr><td class="c">M5</td><td>AI 常直接线性外推预算、跳过 SRM、把相关当因果</td><td>找出不少于 3 处方法性错误</td><td>AI 纠错日志</td></tr>
+<tr><td class="c">M6</td><td>现场给 10 万元增量预算</td><td>口算边际 ROAS 方向并说明约束</td><td>现场记录表</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 6 课 自然语言数据分析：</strong>分组聚合、对比分析、异常检测的提问方式。</li>
+<li><strong>第 7 课 BI 与经营报告：</strong>指标体系、决策摘要的写法、结论与假设的分离。</li>
+<li><strong>第 13 课 AI IDE：</strong>生成看板与分析脚本；理解生成代码在统计假设上的常见缺陷。</li>
+<li><strong>第 14 课 工程护栏：</strong>把 SRM 检查、合计校验、边界约束做成自动校验。</li>
+<li><strong>平台能力：</strong>WorkBuddy 的统计计算、图表与问答式分析；统计检验可用 Python 或 Excel。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 16　题目 D 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>5 个指标的手算表、SRM 检验记录、异常清单与处理说明、决策日志 v1</td><td class="c">8 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>四套归因结果与差异解释、合计校验表、饱和曲线与三组弹性方案、看板 v1</td><td class="c">12 小时</td></tr>
+<tr><td class="c">S3</td><td>第 3 周末</td><td>变更后 v2 方案、质疑回应稿、8—10 页报告、一页决策摘要、演示视频、AI 使用与纠错记录</td><td class="c">8 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 17　题目 D 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>人工基准</td><td class="c">12</td><td>20 个指标值有计算过程；与工具结果一致（金额误差不超过 0.5%，比率误差不超过 0.1 个百分点）</td></tr>
+<tr><td class="c">过程</td><td>SRM 与决策</td><td class="c">10</td><td>先做 SRM 再谈显著性；失衡组有降级说明；决策日志含参数选择依据</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处方法性错误（线性外推、跳过检验、因果误判）；修正后结论有变化</td></tr>
+<tr><td class="c">过程</td><td>变更与质疑</td><td class="c">10</td><td>v2 方案完整；质疑回应在 48 小时内提交且被吸收进报告</td></tr>
+<tr><td class="c">成果</td><td>指标计算</td><td class="c">12</td><td>5 个核心指标与教师基准一致；趋势与渠道对比无明显错误</td></tr>
+<tr><td class="c">成果</td><td>归因模型</td><td class="c">18</td><td>四种模型可复现；各自归因收入合计等于总收入（误差不超过 0.5%）；差异解释到位</td></tr>
+<tr><td class="c">成果</td><td>预算优化</td><td class="c">15</td><td>满足总预算与上下限；使用非线性响应假设；给出三组弹性与最不可靠假设说明</td></tr>
+<tr><td class="c">成果</td><td>看板与报告</td><td class="c">15</td><td>看板可交互、图表正确；报告结构完整、结论可追溯、决策摘要可直接用于会议</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：中等偏上。总工时约 28 小时，其中指标与实验 8 小时、归因与预算 12 小时、变更与报告 8 小时。需要基本的统计检验与回归直觉。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>只基于给定日粒度数据与用户旅程样本，不对接媒体平台 API，不使用用户级隐私数据。</li>
+<li>不做深度学习归因，不做增量实验设计（可作为讨论，不要求实现）。</li>
+<li>不得把某个归因模型当作“真相”；报告须同时呈现模型差异。</li>
+<li>不得在预算优化中线性外推；不得隐藏约束条件。</li>
+<li>质疑回应不得套用模板，须针对具体质疑给出数据依据。</li>
+</ul>
+
+<h2 id="sec-2-5">十、题目 E｜上市公司财务风险预警与可解释记分卡</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>金融大数据分析（财务分析、风险建模、可解释性）</td></tr>
+<tr><td>题目类型</td><td>特征工程 + 分类建模 + 记分卡</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3—4 周，三个阶段分别在第 1、2、4 周提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（代码生成、建模、页面生成），配合 Python（pandas、scikit-learn）或 Excel</td></tr>
+<tr><td>对应课程模块</td><td>第 6 课自然语言数据分析；第 7 课 BI 报告；第 13 课 AI IDE 建模；第 14 课工程护栏（泄漏检查与结果校验）</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M3 决策记录、M4 中期变更、M5 AI 纠错、M6 现场复现、M8 对抗样本</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>海岳资本从事产业投资与供应链金融。投前与授信评审需要在年报披露后尽快识别高风险企业，但人工阅读财报效率低、标准不一致，不同评审人给出的结论经常相差两级。机构希望建立一个可解释的财务风险记分卡：输入一家上市公司的财务数据，输出 0—100 风险分、5 级预警与主要驱动因素。</p>
+
+<p>你扮演机构的量化分析实习生。数据是 80 家上市公司 3 年的财务面板，含次年风险标签。需要提醒的是：面板里有些字段在预测时点其实还拿不到，有些行业之间杠杆本来不可比，标签也高度不平衡。这些问题不会写在数据说明里，需要你在建模前自己找出来。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜特征与泄漏排查。</strong>选取 3 家公司，用原始报表项目手工算出 6 个指标（偿债、盈利、营运各 2 个），保留计算过程。逐字段检查“披露时点”，列出所有在预测时点不可得的字段并剔除，说明判断依据。完成描述性统计与类别不平衡分析，说明行业与规模差异对指标可比性的影响。给出特征清单（不少于 15 个，覆盖六类），每个特征标注计算方式与预期方向。</p>
+
+<p><strong>阶段二（第 2 周）｜建模与验证。</strong>建立逻辑回归基准与一种树模型；按时间做滚动验证（walk-forward），不得只做一次随机切分。依据教师给定的代价比例（漏判 : 误判 = 5 : 1）推导分类阈值，说明阈值与业务代价的关系，并报告该阈值下的混淆矩阵。做一次对照实验：加行业标准化与不加，比较 AUC 与 Recall 的变化并解释。给出全局 Top5 驱动因素，并对 3 家公司做个案解释。</p>
+
+<p><strong>阶段三（第 4 周）｜变更、外推与现场。</strong>发放变更单：新增 20 家公司（含 1 个此前未出现的行业），标签口径微调。你需要在 5 个工作日内重跑，报告性能变化并解释原因；若性能明显下降，须给出可执行的应对（重新校准、增加行业特征、缩小适用范围），而不是简单调参。完成记分卡页面：输入公司后显示分数、等级、Top3 驱动与三年趋势。现场给出一家公司的 8 个原始数字，须口算 3 个指标并给出等级。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 18　题目 E 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>指定 3 家公司、6 个指标，须用原始报表项目逐步计算</td><td>写出每一步取数与公式，保留中间值</td><td>手算表（3 家 × 6 指标）+ 与脚本结果对账</td></tr>
+<tr><td class="c">M8</td><td>预埋 2 个时点泄漏字段（审计意见类型、次年一季度数据）、行业杠杆差异、类别不平衡</td><td>列出每个字段的披露时点；说明剔除理由；不做全局标准化了事</td><td>泄漏排查表 + 行业对照实验</td></tr>
+<tr><td class="c">M3</td><td>阈值、代价矩阵解读、缺失处理、行业处理、模型选择均无唯一解</td><td>推导阈值并说明取舍；给出至少 2 组备选方案对比</td><td>决策日志不少于 5 条 + 阈值-代价曲线</td></tr>
+<tr><td class="c">M4</td><td>第 4 周新增 20 家公司含新行业、标签口径微调</td><td>重跑并做外推检验；给出适用范围收窄或重校准方案</td><td>v1/v2 性能对照 + 应对方案</td></tr>
+<tr><td class="c">M5</td><td>AI 常直接随机切分、用 0.5 阈值、把泄漏字段当特征、只报 Accuracy</td><td>找出不少于 3 处方法性错误</td><td>AI 纠错日志</td></tr>
+<tr><td class="c">M6</td><td>现场给 8 个原始数字</td><td>口算 3 个指标并说明等级判定</td><td>现场记录表</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 6 课 自然语言数据分析：</strong>分组统计、分布对比、异常识别的提问方式。</li>
+<li><strong>第 7 课 BI 报告：</strong>风险结论的表达、阈值与业务代价的沟通方式。</li>
+<li><strong>第 13 课 AI IDE：</strong>生成建模脚本与记分卡页面；理解生成代码在切分与评估上的常见错误。</li>
+<li><strong>第 14 课 工程护栏：</strong>数据泄漏检查、结果一致性校验、随机种子固定。</li>
+<li><strong>平台能力：</strong>WorkBuddy 的代码生成与报告撰写；建模依赖 scikit-learn。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 19　题目 E 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>手算表、泄漏排查表、描述性统计、特征清单（15 个以上）、决策日志 v1</td><td class="c">9 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>建模脚本（固定种子）、滚动验证结果、阈值推导与混淆矩阵、行业对照实验、个案解释</td><td class="c">13 小时</td></tr>
+<tr><td class="c">S3</td><td>第 4 周末</td><td>外推检验与应对方案、记分卡页面、8—10 页报告、演示视频、AI 使用与纠错记录</td><td class="c">10 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 20　题目 E 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>手工基准</td><td class="c">10</td><td>18 个指标值有逐步计算；与脚本一致（误差不超过 0.1 个百分点）</td></tr>
+<tr><td class="c">过程</td><td>泄漏排查</td><td class="c">12</td><td>2 个泄漏字段被识别并剔除；每个剔除有披露时点依据；未出现标签衍生特征</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处方法性错误；修正后指标有变化并可解释</td></tr>
+<tr><td class="c">过程</td><td>变更响应</td><td class="c">10</td><td>外推检验完整；性能下降有量化；应对方案具体且可执行</td></tr>
+<tr><td class="c">成果</td><td>特征工程</td><td class="c">12</td><td>15 个以上特征覆盖六类；缺失与异常处理有依据；方向标注正确</td></tr>
+<tr><td class="c">成果</td><td>模型与验证</td><td class="c">20</td><td>测试集 AUC 不低于 0.75、Recall 不低于 0.70；滚动验证不少于 2 折；同时报告 Precision 与 F1</td></tr>
+<tr><td class="c">成果</td><td>可解释性</td><td class="c">13</td><td>Top5 全局驱动合理；3 家个案各给 Top3 且与数据一致；解释可被复核</td></tr>
+<tr><td class="c">成果</td><td>记分卡</td><td class="c">10</td><td>分数与等级映射有依据；页面可查询、显示趋势与驱动；无报错</td></tr>
+<tr><td class="c">成果</td><td>合规</td><td class="c">5</td><td>说明数据与模型局限；注明非投资建议；不夸大预测能力</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：较高。总工时约 32 小时，其中特征与排查 9 小时、建模与验证 13 小时、变更与记分卡 10 小时。需要理解分类模型的评估逻辑，不能只追求 AUC 数字。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>只做基于给定面板的风险分类与解释；不做实时行情、不做交易策略回测、不做深度学习。</li>
+<li>不得使用预测时点之后的信息；不得用标签或标签衍生变量做特征。</li>
+<li>不得只报 Accuracy；不得用测试集调参。</li>
+<li>不得把风险分表述为违约概率或投资建议；等级命名须与业务含义一致。</li>
+<li>随机种子必须固定，结果须能一条命令复现。</li>
+</ul>
+<h2 id="sec-2-6">十一、题目 F｜基金组合业绩归因分析与智能问答助手</h2>
+
+<h3>（一）基本信息</h3>
+<table class="t kv">
+<thead>
+<tr><th style="width:22%">项目</th><th>内容</th></tr>
+</thead>
+<tbody>
+<tr><td>适用方向</td><td>金融大数据分析（收益风险指标、因子归因、合规表达）</td></tr>
+<tr><td>题目类型</td><td>业绩归因 + 可视化看板 + 可引用问答</td></tr>
+<tr><td>建议人数与周期</td><td>1 人独立完成；3—4 周，三个阶段分别在第 1、2、4 周提交</td></tr>
+<tr><td>核心平台</td><td>WorkBuddy（数据分析、可视化、知识库与问答），配合 Python 或 Excel</td></tr>
+<tr><td>对应课程模块</td><td>第 6 课自然语言数据分析；第 7 课报告；第 9、10 课 RAG 与问答；第 13 课 AI IDE 可视化；第 14 课护栏与拒答</td></tr>
+<tr><td>启用机制</td><td>M1 手工黄金样本、M3 决策记录、M4 中期变更、M5 AI 纠错、M6 现场复现、M8 对抗样本、M10 结构化答辩</td></tr>
+</tbody>
+</table>
+
+<h3>（二）任务背景</h3>
+
+<p>澄明财富面向个人客户提供基金组合服务。理财顾问经常被问：“这只基金今年赚的钱到底从哪来？是基金经理选股厉害，还是市场好？”现有月报只列收益率与排名，解释不了收益来源，客户黏性低，投诉也多。</p>
+
+<p>你扮演机构的基金研究助理。数据包括 5 只基金 3 年的净值、因子序列、基准指数与季度持仓。数据的第一个坑在净值本身：基金有分红与拆分，直接拿单位净值算收益会算错，而且错得很隐蔽。你需要先把净值口径处理好，再谈归因，最后做一个能引用计算结果、会拒答的问答助手。</p>
+
+<h3>（三）核心任务：三个阶段</h3>
+
+<p><strong>阶段一（第 1 周）｜净值口径与指标基准。</strong>识别数据中的分红与拆分事件，选择复权方式并说明理由；错误处理会造成多大的收益偏差，须给出量化对比。对齐交易日历，处理停牌与缺失，说明为什么不能简单删除缺失行。选取 1 只基金、1 个季度，手工算出累计收益、年化收益、波动率、Sharpe、最大回撤、Beta 六个指标，保留计算过程。写出无风险利率与年化方式的选择依据。</p>
+
+<p><strong>阶段二（第 2 周）｜因子回归与 Brinson 归因。</strong>完成 CAPM 与三因子回归，报告系数、R²、p 值；检查残差的异方差与自相关，使用稳健标准误并说明与普通 OLS 的差异。基于季度持仓与行业收益完成 Brinson 归因，分别用期初权重与期末权重各算一版，比较结果差异并说明你采用哪一版、为什么；交互项的归属方式也须交代。构建看板：基金选择、区间切换、指标卡、净值曲线、回撤曲线、归因瀑布图。</p>
+
+<p><strong>阶段三（第 4 周）｜问答、变更与答辩。</strong>构建 20 题评测集，并完成教师发放的 10 道暗题；回答须引用计算表编号或图表编号，超范围与“是否值得买”类问题必须拒答并提示非投资建议。发放变更单：基准指数调整，且 1 只基金在第 18 个月更换基金经理。须重算归因，并说明前后区间是否可以直接比较。现场答辩随机指定一个季度，须当场解释配置效应的符号与主要来源。</p>
+
+<h3>（四）反一键完成设计</h3>
+
+<p class="caption">表 21　题目 F 的机制设置与核验证据</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">机制</th><th style="width:37%">本题的具体设置</th><th style="width:30%">学生必须完成的动作</th><th style="width:24%">可核验证据</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">M1</td><td>指定 1 只基金、1 个季度，复权后手算 6 个指标</td><td>逐日整理净值与分红，写出复权因子</td><td>手算表 + 复权因子推导 + 与脚本对账</td></tr>
+<tr><td class="c">M8</td><td>预埋：分红与拆分事件、停牌缺失、残差异方差、区间内更换经理</td><td>识别每类问题；不复权与复权的偏差须量化</td><td>陷阱识别表 + 偏差对比表</td></tr>
+<tr><td class="c">M3</td><td>复权方式、Brinson 权重口径、交互项归属、年化方式、稳健标准误选择均无唯一解</td><td>每项写备选、选择与影响幅度（给出两版结果差异）</td><td>决策日志不少于 5 条 + 双口径对照表</td></tr>
+<tr><td class="c">M4</td><td>第 4 周调整基准指数、发生基金经理变更</td><td>重算归因；说明区间可比性与处理方式</td><td>v1/v2 归因对照 + 区间可比性说明</td></tr>
+<tr><td class="c">M5</td><td>AI 常直接用单位净值、只报 OLS 标准误、把 Brinson 三项相加后不校验合计</td><td>找出不少于 3 处错误并量化影响</td><td>AI 纠错日志</td></tr>
+<tr><td class="c">M6</td><td>现场指定季度，解释配置效应符号</td><td>当场翻计算表并指出主要来源行业</td><td>现场记录表</td></tr>
+<tr><td class="c">M10</td><td>答辩追问标准误、权重口径与拒答边界</td><td>8 分钟内回答 3 问，引用须能定位</td><td>答辩评分表</td></tr>
+</tbody>
+</table>
+
+<h3>（五）课程知识与 AI 工具</h3>
+
+<ul>
+<li><strong>第 6 课 自然语言数据分析：</strong>时间序列整理、分组对比、回归结果的解读。</li>
+<li><strong>第 9、10 课 RAG 与问答：</strong>把计算表与图表做成可检索的知识源，回答绑定引用。</li>
+<li><strong>第 13 课 AI IDE：</strong>生成归因脚本与可视化页面；识别生成代码在金融口径上的常见错误。</li>
+<li><strong>第 14 课 护栏：</strong>引用校验、超范围拒答、投资建议类问题的拦截。</li>
+<li><strong>平台能力：</strong>WorkBuddy 的数据分析、图表与问答应用生成；统计计算用 Python（statsmodels 或等价工具）。</li>
+</ul>
+
+<h3>（六）分阶段交付物与工时</h3>
+
+<p class="caption">表 22　题目 F 的交付节点</p>
+<table class="t">
+<thead>
+<tr><th style="width:10%">阶段</th><th style="width:10%">截止</th><th style="width:62%">交付物</th><th style="width:18%">预计工时</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">S1</td><td>第 1 周末</td><td>复权处理说明与偏差对比、日历对齐记录、6 个指标的手算表、决策日志 v1</td><td class="c">9 小时</td></tr>
+<tr><td class="c">S2</td><td>第 2 周末</td><td>CAPM 与三因子回归结果（含稳健标准误）、Brinson 双口径结果与合计校验、看板 v1</td><td class="c">14 小时</td></tr>
+<tr><td class="c">S3</td><td>第 4 周末</td><td>变更后 v2 归因、问答应用与 30 题结果、8—12 页报告、演示视频、AI 使用与纠错记录</td><td class="c">11 小时</td></tr>
+</tbody>
+</table>
+
+<h3>（七）验收标准（100 分）</h3>
+
+<p class="caption">表 23　题目 F 评分表</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">类别</th><th style="width:20%">维度</th><th style="width:7%">分值</th><th style="width:65%">可核验要求</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">过程</td><td>复权与基准</td><td class="c">12</td><td>分红与拆分全部识别；复权因子可推导；不复权偏差已量化；日历对齐无区间错配</td></tr>
+<tr><td class="c">过程</td><td>决策与理由</td><td class="c">10</td><td>Brinson 权重口径给出双版结果与差异；交互项归属有说明；标准误选择有依据</td></tr>
+<tr><td class="c">过程</td><td>AI 纠错</td><td class="c">8</td><td>不少于 3 处错误，含净值口径或统计假设类；影响已量化</td></tr>
+<tr><td class="c">过程</td><td>变更响应</td><td class="c">10</td><td>基准调整与经理变更均已处理；区间可比性说明清楚</td></tr>
+<tr><td class="c">成果</td><td>指标正确性</td><td class="c">15</td><td>5 只基金 6 个指标与基准一致（收益与波动误差不超过 0.1%，最大回撤日期与数值一致）</td></tr>
+<tr><td class="c">成果</td><td>归因模型</td><td class="c">20</td><td>回归系数与 p 值可复现；Brinson 三项合计等于超额收益（误差不超过 0.5%）；解释正确</td></tr>
+<tr><td class="c">成果</td><td>看板</td><td class="c">10</td><td>基金与区间切换正常；4 类图表正确；瀑布图与归因表一致</td></tr>
+<tr><td class="c">成果</td><td>问答质量</td><td class="c">10</td><td>30 题答对不少于 26 题；引用命中率 100%；投资建议类问题拒答 100%</td></tr>
+<tr><td class="c">成果</td><td>合规</td><td class="c">5</td><td>明确非投资建议；不预测收益；说明数据与模型局限</td></tr>
+</tbody>
+</table>
+
+<h3>（八）难度与边界</h3>
+
+<p>难度：较高。总工时约 34 小时，其中复权与指标 9 小时、回归与归因 14 小时、问答与报告 11 小时。需要理解因子模型与 Brinson 的分解逻辑，不能只调库。</p>
+
+<p><strong>边界与禁止事项：</strong></p>
+<ul>
+<li>只做历史业绩分析与解释；不做收益预测、不做实盘交易、不做高频数据。</li>
+<li>不得用单位净值直接计算收益；不得删除缺失日而不说明对区间的影响。</li>
+<li>不得把 Alpha 表述为“选股能力”的唯一证据；不得省略显著性判断。</li>
+<li>问答不得回答“该不该买”“未来会不会涨”，须明确拒答并说明原因。</li>
+<li>报告与问答中的每个数字须能定位到计算表行或图表编号。</li>
+</ul>
+
+</section>
+
+<section role="body">
+
+<h1 id="sec-3">第三部分　实施、核验与答辩</h1>
+
+<h2 id="sec-3-1">十二、六题对照与选题建议</h2>
+
+<p class="lead">六道题在机制组合、过程强度与工作量上有明显差异。下表用于选题分流与评分口径统一：同一方向的两题可二选一，但不得同时选做后取高者——两题的机制不完全重叠，混合评分会失真。</p>
+
+<p class="caption">表 24　六题对照</p>
+<table class="t">
+<thead>
+<tr><th style="width:9%">方向</th><th style="width:21%">题目</th><th style="width:7%">机制</th><th style="width:7%">难度</th><th style="width:10%">总工时</th><th style="width:16%">核心判断点</th><th style="width:30%">一次性生成的失败点</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">数据管理</td><td>A 数据资产目录与质量巡检</td><td class="c">7</td><td class="c">中等</td><td class="c">24 小时</td><td>质量分权重、主键选择</td><td>跨表问题发现不了；手算台账与对账缺失</td></tr>
+<tr><td class="k">数据管理</td><td>B 指标口径知识库与 RAG</td><td class="c">7</td><td class="c">中等偏上</td><td class="c">26 小时</td><td>版本裁定、拒答边界</td><td>暗题失分；引用对不上原文；作废版本仍被引用</td></tr>
+<tr><td class="k">商务分析</td><td>C 销售经营驾驶舱</td><td class="c">8</td><td class="c">中等</td><td class="c">26 小时</td><td>退款与访客订单口径</td><td>洞察无证据链；门店改名与闭店处理错；现场报数失败</td></tr>
+<tr><td class="k">商务分析</td><td>D 营销归因与预算优化</td><td class="c">7</td><td class="c">中等偏上</td><td class="c">28 小时</td><td>归因模型与饱和曲线</td><td>跳过 SRM；预算线性外推；四种归因合计不闭合</td></tr>
+<tr><td class="k">金融分析</td><td>E 财务风险记分卡</td><td class="c">6</td><td class="c">较高</td><td class="c">32 小时</td><td>泄漏字段与阈值</td><td>用泄漏字段；随机切分；0.5 阈值；只报 Accuracy</td></tr>
+<tr><td class="k">金融分析</td><td>F 基金业绩归因与问答</td><td class="c">7</td><td class="c">较高</td><td class="c">34 小时</td><td>复权与权重口径</td><td>用单位净值算收益；只报 OLS 标准误；Brinson 不校验合计</td></tr>
+</tbody>
+</table>
+
+<p><strong>选题建议。</strong>基础较弱或时间紧张的学生优先选 A 或 C：工具链短、反馈快，一周内能看到可演示成果，但要把过程证据做扎实。希望作品集含金量更高的选 B、D：B 适合偏治理与知识管理方向，D 适合偏增长与商业决策方向。E、F 对统计与金融基础要求较高，建议留给已修完相关课程、愿意投入四周的学生。同一教学班内建议限制每题人数上限，避免互评时题材过度同质。</p>
+
+<h2 id="sec-3-2">十三、过程证据核验清单</h2>
+
+<p class="lead">核验的目标不是抓人，而是让“做过”能被确认。以下清单供教师在阶段评审与答辩时使用，每项都给出抽查方式与不通过的处理办法。建议每位学生随机抽 4—6 项，全部通过即视为过程有效。</p>
+
+<p class="caption">表 25　过程证据核验清单</p>
+<table class="t">
+<thead>
+<tr><th style="width:22%">核验项</th><th style="width:34%">抽查方式</th><th style="width:22%">通过标准</th><th style="width:22%">不通过处理</th></tr>
+</thead>
+<tbody>
+<tr><td class="k">人工黄金样本</td><td>随机指 3 行或 1 家公司，要求现场重算一个指标</td><td>步骤正确，结果与提交一致</td><td>记录为过程缺失，触发红线①</td></tr>
+<tr><td class="k">对账表</td><td>指一处“已解释差异”，问差异来自哪条记录</td><td>能定位到具体行或主键</td><td>该维度按 50% 计分</td></tr>
+<tr><td class="k">决策记录</td><td>挑一条决策，问“为什么不选另一个”</td><td>能说出代价与影响方向</td><td>该条不计入决策数量</td></tr>
+<tr><td class="k">AI 纠错</td><td>挑一处修正，问“你怎么发现它错了”</td><td>有可复现的核对动作</td><td>视为无效纠错，触发红线②</td></tr>
+<tr><td class="k">变更响应</td><td>对比 v1 与 v2，问哪条结论反转了</td><td>能指出反转原因</td><td>变更维度不计分</td></tr>
+<tr><td class="k">现场复现</td><td>随机改一个筛选条件或参数，要求重算</td><td>1—3 分钟内给出正确结果</td><td>按学术不端流程处理</td></tr>
+<tr><td class="k">报告可追溯</td><td>随机指报告中 5 个数字，要求定位来源</td><td>5 个均可定位</td><td>触发红线③</td></tr>
+<tr><td class="k">代码与文档</td><td>在干净目录按 README 重跑</td><td>一次成功，无手工修补</td><td>可运行性维度按 50% 计分</td></tr>
+</tbody>
+</table>
+
+<p class="note-warn">&nbsp;&nbsp;说明：红线③的判定以“能否复现”为准，不以“数字是否好看”为准。若学生能说明差异来源并给出修正后的数字，可按“报告与工具不一致”扣分，不判不及格；若无法解释，则按红线处理。</p>
+
+<h2 id="sec-3-3">十四、现场答辩追问题库</h2>
+
+<p class="lead">每题准备 3 个追问，答辩时随机抽 1—2 个。追问的设计原则是：答案不在报告里，必须回到计算过程或原始数据才能回答。以下问题同时给出“想验证什么”与“不合格表现”，便于两位教师打分一致。</p>
+
+<p class="caption">表 26　现场答辩追问题库</p>
+<table class="t">
+<thead>
+<tr><th style="width:6%">题</th><th style="width:40%">追问</th><th style="width:26%">想验证什么</th><th style="width:28%">不合格表现</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">A</td><td>你说渠道字段有三种写法，第三种出现在哪些行？</td><td>是否真的逐值检查过枚举</td><td>只说“有异常”，指不出行</td></tr>
+<tr><td class="c">A</td><td>质量分 78 分，把完整性权重提高 10 个百分点，分数变成多少？</td><td>评分模型是否自己搭的</td><td>答不出，或说“需要重新跑一下”</td></tr>
+<tr><td class="c">A</td><td>退款表加进来后，哪条历史结论被推翻了？</td><td>变更是否真的重跑</td><td>称“没有影响”</td></tr>
+<tr><td class="c">B</td><td>同一指标两份文档差 3 个百分点，你采信哪一份？依据哪一句？</td><td>裁定是否有据</td><td>说“取平均”或“以新的为准”但指不出日期</td></tr>
+<tr><td class="c">B</td><td>这个指标知识库里没有，你为什么拒答而不是给一个近似定义？</td><td>拒答边界是否清晰</td><td>承认“其实可以猜”</td></tr>
+<tr><td class="c">B</td><td>把公式里的含税改为不含税，哪些问答的答案会变？</td><td>是否理解指标依赖</td><td>只能说出 1 条或答不出</td></tr>
+<tr><td class="c">C</td><td>2025 年 3 月这家店的 GMV 你怎么算的？退款算在哪个月？</td><td>口径与手算是否真实</td><td>回答与提交数字不一致</td></tr>
+<tr><td class="c">C</td><td>你说 A 品类增长来自新品，如果只是门店客流上升呢？</td><td>是否做过证伪</td><td>坚持原结论，无法排除替代解释</td></tr>
+<tr><td class="c">C</td><td>新渠道加进来后，你那条“增长来自老客复购”的结论还成立吗？</td><td>结论稳定性是否检验过</td><td>称“应该还成立”</td></tr>
+<tr><td class="c">D</td><td>位置加权为什么是 40/20/40？换成 30/40/30 结论会变吗？</td><td>权重是否有依据</td><td>说“行业惯例”但给不出影响</td></tr>
+<tr><td class="c">D</td><td>这组 A/B 样本比例对吗？你在做检验前先看了什么？</td><td>是否做 SRM</td><td>直接讲 p 值</td></tr>
+<tr><td class="c">D</td><td>预算翻倍，收入会翻倍吗？你的曲线怎么来的？</td><td>是否理解边际递减</td><td>回答“按比例增长”</td></tr>
+<tr><td class="c">E</td><td>审计意见这个字段为什么不能用？它什么时候披露？</td><td>时点泄漏识别</td><td>说“相关性低所以删了”</td></tr>
+<tr><td class="c">E</td><td>阈值为什么不是 0.5？漏判和误判的代价你怎么折算的？</td><td>代价敏感是否理解</td><td>说“0.5 是默认值”</td></tr>
+<tr><td class="c">E</td><td>新行业进来后 AUC 掉了多少？你怎么解释？</td><td>外推能力与诚实度</td><td>只报旧结果，回避下降</td></tr>
+<tr><td class="c">F</td><td>单位净值和累计净值差在哪？不复权会让年化收益偏多少？</td><td>净值口径是否处理</td><td>答不出偏差方向</td></tr>
+<tr><td class="c">F</td><td>Brinson 你用期初还是期末权重？另一版结果差多少？</td><td>是否做过双口径</td><td>不知道还有另一版</td></tr>
+<tr><td class="c">F</td><td>这只基金的 Alpha 显著吗？标准误怎么算的？</td><td>统计推断是否严谨</td><td>只报系数不报显著性</td></tr>
+</tbody>
+</table>
+
+<h2 id="sec-3-4">十五、四周排期与提交节点</h2>
+
+<p class="lead">六题共用一套排期骨架，教师侧的关键动作集中在第 1 周发放材料、第 2 周末发放暗题或增量数据、第 3 周发放变更单与质疑单、第 4 周答辩。E、F 两题因建模与归因耗时较长，S3 顺延至第 4 周，答辩安排在第 4 周末。</p>
+
+<p class="caption">表 27　四周排期</p>
+<table class="t">
+<thead>
+<tr><th style="width:8%">周次</th><th style="width:34%">学生动作</th><th style="width:30%">教师动作</th><th style="width:28%">节点与检查</th></tr>
+</thead>
+<tbody>
+<tr><td class="c">第 1 周</td><td>选题；读材料；完成手算基准与口径假设；提交澄清单</td><td>发放材料包与随机种子；按编号回复澄清单（每题 2—3 条）</td><td>S1 提交；检查手算稿与澄清单是否齐全</td></tr>
+<tr><td class="c">第 2 周</td><td>规则化、建库或建模；完成对账；提交 v1 成果</td><td>发放暗题（B、F）或增量数据；记录发放时间戳</td><td>S2 提交；抽 3 项做过程核验</td></tr>
+<tr><td class="c">第 3 周</td><td>响应变更单；重跑并做影响分析；修订报告</td><td>发放变更单与质疑单（D）；确认 v1/v2 差异</td><td>变更响应检查；未响应者过程分扣半</td></tr>
+<tr><td class="c">第 4 周</td><td>完成终版交付；准备 5 分钟演示；参加现场答辩</td><td>组织答辩；随机抽取复现项；按评分表打分</td><td>终版提交 + 答辩；红线核查</td></tr>
+</tbody>
+</table>
+
+<p><strong>提交规范。</strong>统一按「学号_姓名_题目编号」命名交付目录，内含 01_数据、02_分析、03_应用、04_报告、05_演示、06_过程六个子目录；过程目录存放手算稿、对账表、决策日志、AI 使用与纠错记录、变更响应。缺 06_过程 目录者，直接按红线处理，不接受事后补交。</p>
+
+<p>教师可根据班级规模调整阶段长度，但不建议压缩阶段数量：三个阶段是本题集“抗一次性生成”的结构基础，合并阶段会使过程证据失去时间戳，核验将退化为对最终成果的主观判断。</p>
+
+</section>
+
+
+        <div class="doc-note">文档正文结束。完整可编辑版本请下载页面顶部的 Word 文档；原始材料与模板请在“资源下载”区获取。</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="downloads">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Downloads</div>
+      <h2>资源包下载</h2>
+      <p>完整包包含全部六题与通用规范（已打包为 ZIP）。分题包适用于只选做某一题的情况。材料包只提供原始材料、背景与空白模板，不提供答案、范文或成品。</p>
+    </div>
+    <div class="dl-hero">
+      <div>
+        <h3>完整材料包 · course-final-materials.zip</h3>
+        <p>六题全部原始数据、制度文档、字段清单与空白模板，附通用发放说明、交付结构与学术诚信规范。约 2.2 MB。</p>
+      </div>
+      <a class="btn btn-ghost" href="assets/packages/all-materials.zip" download="期末材料包_完整.zip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        下载完整包
+      </a>
+    </div>
+    <div class="dl-grid">
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">A</span><h4>数据资产目录</h4></div><span class="dlc-size">约 918 KB · ZIP</span><p class="dlc-desc">三张业务表原始数据、字段清单、数据字典与质量问题记录模板。</p><a href="assets/packages/A.zip" download="A_数据资产目录.zip">下载 A 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">B</span><h4>指标口径知识库</h4></div><span class="dlc-size">约 19 KB · ZIP</span><p class="dlc-desc">三份制度/报表文档、指标卡与评测集模板、口径变更记录模板。</p><a href="assets/packages/B.zip" download="B_指标口径知识库.zip">下载 B 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">C</span><h4>销售经营驾驶舱</h4></div><span class="dlc-size">约 1.1 MB · ZIP</span><p class="dlc-desc">订单、门店、商品、客户与促销日历五张表，含指标口径卡与洞察模板。</p><a href="assets/packages/C.zip" download="C_销售经营驾驶舱.zip">下载 C 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">D</span><h4>营销归因</h4></div><span class="dlc-size">约 88 KB · ZIP</span><p class="dlc-desc">投放日报、用户旅程、活动日历、A/B 测试与预算约束数据。</p><a href="assets/packages/D.zip" download="D_营销归因.zip">下载 D 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">E</span><h4>财务风险</h4></div><span class="dlc-size">约 38 KB · ZIP</span><p class="dlc-desc">80 家公司三年财务面板与公司信息，含特征、模型评估与等级映射模板。</p><a href="assets/packages/E.zip" download="E_财务风险.zip">下载 E 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">F</span><h4>基金归因</h4></div><span class="dlc-size">约 47 KB · ZIP</span><p class="dlc-desc">五只基金净值、因子、基准、持仓与行业收益，含归因与问答评测模板。</p><a href="assets/packages/F.zip" download="F_基金归因.zip">下载 F 包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">通</span><h4>通用规范</h4></div><span class="dlc-size">约 7 KB · ZIP</span><p class="dlc-desc">发放说明、统一交付包结构、AI 使用记录模板、学术诚信与数据合规要求。</p><a href="assets/packages/common.zip" download="00_通用规范.zip">下载通用包 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+      <div class="dl-card"><div class="dlc-top"><span class="dlc-id">文</span><h4>题目集文档</h4></div><span class="dlc-size">约 68 KB · DOCX</span><p class="dlc-desc">题目集 v2.0 完整 Word 文档，含封面、目录、15 章与全部表格，可编辑打印。</p><a href="assets/doc/topic-set-v2.0.docx" download="期末设计题目集_v2.0.docx">下载文档 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="guide">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">How It Works</div>
+      <h2>交付与评分说明</h2>
+      <p>六题共用一套评分骨架与提交规范。以下内容摘自题目集 v2.0，提交前请务必确认。</p>
+    </div>
+    <div class="guide-grid">
+      <div class="guide">
+        <div class="g-num" style="background:#eaf2fd;color:#1565c0">1</div>
+        <h3>分阶段提交</h3>
+        <ul>
+          <li><strong>S1</strong>：手算基准、口径假设与澄清单；</li>
+          <li><strong>S2</strong>：规则化/建库/建模，完成对账与 v1 成果；</li>
+          <li><strong>S3</strong>：响应中期变更单，重跑并做影响分析，交付终版。</li>
+        </ul>
+        <p style="margin-top:10px">不接受一次性提交全部成果；后一阶段须使用前一阶段的产物。</p>
+      </div>
+      <div class="guide">
+        <div class="g-num" style="background:#e7f6f3;color:#00796b">2</div>
+        <h3>评分结构</h3>
+        <ul>
+          <li><strong>过程证据 40 分</strong>：阶段交付 12、决策与理由 10、AI 纠错 8、变更响应 10；</li>
+          <li><strong>成果质量 60 分</strong>：正确性 25、深度与论证 20、规范与表达 15。</li>
+        </ul>
+        <p style="margin-top:10px">先核过程，再看成果；过程缺失不因成果漂亮而补分。</p>
+      </div>
+      <div class="guide redline">
+        <div class="g-num">!</div>
+        <h3>三条红线</h3>
+        <ul>
+          <li>未提交人工黄金样本与对账表 → 本题不超过 60 分；</li>
+          <li>未提交 AI 使用与修正记录 → 本题不超过 60 分；</li>
+          <li>报告核心数字无法用工具或计算表复现 → 本题不及格。</li>
+        </ul>
+        <p style="margin-top:10px">缺 <strong>06_过程</strong> 目录者按红线处理，不接受事后补交。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <h4>关于本资源中心</h4>
+        <p>本页汇集《人工智能工具应用实践》期末设计的最终版题目集（v2.0）与全部材料包，供课程发放与学生自学使用。所有数据均为模拟或脱敏数据，仅用于教学，不构成投资建议或真实经营结论。</p>
+      </div>
+      <div class="foot-links">
+        <a href="#document">在线文档</a>
+        <a href="assets/doc/topic-set-v2.0.docx" download="期末设计题目集_v2.0.docx">Word 文档</a>
+        <a href="assets/packages/all-materials.zip" download="期末材料包_完整.zip">完整资源包</a>
+        <a href="#topics">六道题目</a>
+      </div>
+    </div>
+    <div class="foot-bottom">版本 v2.0 · 编制于 2026 年 11 月 · 文档与材料包均为教学用途，请遵守学术诚信与数据合规要求。</div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+/* 文本化资源还原：若服务器把二进制以 base64 文本存储，自动转成 Blob URL，保证下载链接可用 */
+(function(){
+  var files=['assets/doc/topic-set-v2.0.docx','assets/packages/A.zip','assets/packages/B.zip','assets/packages/C.zip','assets/packages/D.zip','assets/packages/E.zip','assets/packages/F.zip','assets/packages/all-materials.zip','assets/packages/common.zip'];
+  function b64ToBlob(b64){
+    var bin=atob(b64), len=bin.length, bytes=new Uint8Array(len);
+    for(var i=0;i<len;i++) bytes[i]=bin.charCodeAt(i);
+    return new Blob([bytes]);
+  }
+  files.forEach(function(path){
+    fetch(path).then(function(r){
+      if(!r.ok) throw 0;
+      return r.text();
+    }).then(function(text){
+      var clean=text.replace(/\s/g,'');
+      /* 真二进制被当文本读会得到替换字符，base64 只含安全字符 */
+      if(clean.length>40 && /^[A-Za-z0-9+/]+=*$/.test(clean)){
+        var blob=b64ToBlob(clean);
+        document.querySelectorAll('a[href="'+path+'"]').forEach(function(a){
+          a.href=URL.createObjectURL(blob);
+        });
+      }
+    }).catch(function(){});
+  });
+})();
+</script>
+<script>
+(function(){
+  var nav=document.getElementById('nav'), menu=document.querySelector('.menu-btn');
+  menu.addEventListener('click',function(){nav.classList.toggle('open')});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open')}});
+  var links=Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))}).filter(Boolean);
+  function onScroll(){
+    var y=window.scrollY+110, cur=0;
+    secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    document.getElementById('toTop').classList.toggle('show',window.scrollY>420);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+})();
+</script>
+</body>
+</html>
