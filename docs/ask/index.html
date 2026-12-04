@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>演示文稿提示词生成器 · 网页版 / PPT / PDF 多类型</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="inner">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="2.5" y="3.5" width="19" height="13" rx="2"/>
+        <path d="M8 20.5h8M12 16.5v4"/>
+        <path d="M6.5 12.5l3-3 2.5 2.5 5.5-5.5"/>
+        <circle cx="6.5" cy="12.5" r="1"/><circle cx="17.5" cy="6.5" r="1"/>
+      </svg>
+    </div>
+    <div>
+      <h1>演示文稿提示词生成器</h1>
+      <p>网页版 / PPT / PDF 多类型输出 · 六段式模板 · 生成结果可直接在线编辑</p>
+    </div>
+    <div class="top-actions">
+      <span class="badge">离线单文件 · 双击即用</span>
+      <div class="fs-tools">
+        <button class="fs-btn" type="button" id="fsEnter" title="进入全屏">
+          <span class="ico">⛶</span><span>全屏显示</span>
+        </button>
+        <button class="fs-btn" type="button" id="fsExit" title="退出全屏" disabled>
+          <span class="ico">✕</span><span>退出全屏</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="layout">
+
+    <!-- ===== 左：配置 ===== -->
+    <section class="panel form-panel">
+      <div class="panel-head">
+        <span class="dot"></span><h2>填写需求</h2>
+        <span class="sub">带 <span style="color:var(--pink)">*</span> 为必填 · 其余留空按场景默认处理</span>
+        <div class="toolbar" style="margin-left:auto">
+          <button class="btn sm" type="button" id="btnSample" title="载入完整示例">示例</button>
+          <button class="btn sm" type="button" id="btnClear" title="清空全部配置">清空</button>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span class="pl">快速预设</span>
+        <button class="preset" type="button" data-preset="report">述职汇报</button>
+        <button class="preset" type="button" data-preset="academic">学术答辩</button>
+        <button class="preset" type="button" data-preset="teaching">教学课件</button>
+        <button class="preset" type="button" data-preset="proposal">商业提案</button>
+      </div>
+
+      <div class="form-body">
+
+        <!-- 01 基础信息 -->
+        <div class="group g1">
+          <div class="group-title"><span class="bar"></span><span class="idx">01</span>基础信息</div>
+          <div class="field">
+            <label class="lab" for="topic">汇报主题<span class="req">*</span><span class="hint">一句话说清讲什么，不写「关于……的汇报」</span></label>
+            <input type="text" id="topic" placeholder="例：智慧教学平台建设进展与下一阶段计划">
+          </div>
+          <div class="row">
+            <div class="field">
+              <label class="lab" for="scene">汇报场景<span class="hint">决定叙事骨架与用色</span></label>
+              <select id="scene">
+                <option value="report">工作汇报 / 述职</option>
+                <option value="academic">学术答辩 / 结题</option>
+                <option value="teaching">教学课件</option>
+                <option value="proposal">商业提案 / 路演</option>
+                <option value="invest">投资分析 / 研报</option>
+                <option value="gov">红金政务 / 党建</option>
+                <option value="brand">品牌故事 / 视觉提案</option>
+                <option value="general">通用 / 其他</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="lab">页数规模<span class="hint">6–25 页</span></label>
+              <div class="range-wrap">
+                <input type="range" id="pages" min="6" max="25" value="16" step="1">
+                <span class="page-num" id="pageNum">16 页</span>
+              </div>
+            </div>
+          </div>
+          <div class="skel" id="skelBar"></div>
+          <div class="field" style="margin-top:10px">
+            <label class="lab">目标受众<span class="hint">可多选，决定术语深度与证据密度</span></label>
+            <div class="chips" data-group="audience">
+              <button type="button" class="chip on" data-val="校领导 / 管理层">校领导 / 管理层</button>
+              <button type="button" class="chip on" data-val="评审专家">评审专家</button>
+              <button type="button" class="chip" data-val="学术同行">学术同行</button>
+              <button type="button" class="chip" data-val="一线教师">一线教师</button>
+              <button type="button" class="chip" data-val="学生">学生</button>
+              <button type="button" class="chip" data-val="客户 / 合作方">客户 / 合作方</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lab" for="ask">希望听众看完后的判断 / 行动<span class="req">*</span><span class="hint">最关键的一句，决定全篇取舍</span></label>
+            <textarea id="ask" placeholder="例：认可平台已完成从「能用」到「常用」的转变，并同意追加下一阶段运维与培训预算"></textarea>
+          </div>
+        </div>
+
+        <!-- 02 输出与交付 -->
+        <div class="group g2">
+          <div class="group-title"><span class="bar"></span><span class="idx">02</span>输出类型与交付<span class="tip">可多选 · 选择结果直接改写提示词</span></div>
+          <div class="field">
+            <label class="lab">演示文稿输出类型<span class="req">*</span></label>
+            <div class="out-types" id="outTypes">
+              <div class="out-card on" data-val="web" role="checkbox" aria-checked="true" tabindex="0">
+                <span class="box"></span>
+                <span class="ot">网页版 <span class="tag-mini">Slidev</span></span>
+                <span class="od">Markdown 驱动、可交互可离线，含全屏与演讲备注</span>
+              </div>
+              <div class="out-card on" data-val="ppt" role="checkbox" aria-checked="true" tabindex="0">
+                <span class="box"></span>
+                <span class="ot">PPT <span class="tag-mini">.pptx</span></span>
+                <span class="od">原生可编辑，16:9 画布，便于他人继续修改</span>
+              </div>
+              <div class="out-card" data-val="pdf" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="box"></span>
+                <span class="ot">PDF</span>
+                <span class="od">定稿分发、打印与投屏备份，字体全嵌入</span>
+              </div>
+              <div class="out-card" data-val="img" role="checkbox" aria-checked="false" tabindex="0">
+                <span class="box"></span>
+                <span class="ot">长图 / 信息图</span>
+                <span class="od">单页长图，适合微信、公众号与邮件推送</span>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label class="lab">交付要求<span class="hint">可多选</span></label>
+            <div class="chips" data-group="deliver">
+              <button type="button" class="chip on" data-val="离线可用">离线可用</button>
+              <button type="button" class="chip" data-val="附 PDF 备份">附 PDF 备份</button>
+              <button type="button" class="chip on" data-val="保留演讲备注">保留演讲备注</button>
+              <button type="button" class="chip" data-val="中文字体嵌入">中文字体嵌入</button>
+              <button type="button" class="chip" data-val="他人可继续编辑">他人可继续编辑</button>
+              <button type="button" class="chip on" data-val="附自检清单">附自检清单</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 03 内容规划 -->
+        <div class="group g3">
+          <div class="group-title"><span class="bar"></span><span class="idx">03</span>内容规划</div>
+          <div class="field">
+            <label class="lab" for="focus">内容重点<span class="req">*</span><span class="hint">要重点呈现的观点、成果与结论</span></label>
+            <textarea id="focus" placeholder="例：平台使用率与课程覆盖的三个月变化、三类典型教学场景、教师培训成效，以及下一阶段的运维与激励方案"></textarea>
+          </div>
+          <div class="field">
+            <label class="lab" for="metrics">关键数据 / 指标<span class="hint">请写清口径：时间范围、样本、单位</span></label>
+            <textarea id="metrics" placeholder="例：活跃教师数、月均开课数、课程覆盖率、平均备课时长变化（2026.09–2026.11，全校口径）"></textarea>
+          </div>
+          <div class="field">
+            <label class="lab" for="assets">素材与数据状态<span class="hint">决定提示词里的数据处理纪律</span></label>
+            <select id="assets">
+              <option value="full">已有完整数据与原始表，可直接取数</option>
+              <option value="part">只有部分数据，缺项允许留空待补</option>
+              <option value="none">暂无数据，先用示意数据搭结构</option>
+              <option value="doc">有 Word / PDF 底稿，需提炼成页</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 04 视觉风格 -->
+        <div class="group g4">
+          <div class="group-title"><span class="bar"></span><span class="idx">04</span>视觉风格<span class="tip">色值会直接写进提示词</span></div>
+          <div class="field">
+            <label class="lab">色彩方案</label>
+            <div class="palettes" id="palettes"></div>
+          </div>
+          <div class="field">
+            <label class="lab">需要的图表与版式能力<span class="hint">可多选，未选则不启用</span></label>
+            <div class="chips" data-group="comp">
+              <button type="button" class="chip on" data-val="KPI 数字卡">KPI 数字卡</button>
+              <button type="button" class="chip on" data-val="柱线组合图">柱线组合图</button>
+              <button type="button" class="chip" data-val="瀑布 / 归因图">瀑布 / 归因图</button>
+              <button type="button" class="chip on" data-val="流程图 / 路线图">流程图 / 路线图</button>
+              <button type="button" class="chip" data-val="时间轴">时间轴</button>
+              <button type="button" class="chip" data-val="三线表">三线表</button>
+              <button type="button" class="chip" data-val="四象限 / 矩阵">四象限 / 矩阵</button>
+              <button type="button" class="chip" data-val="数学公式">数学公式</button>
+              <button type="button" class="chip" data-val="地图 / 空间分布">地图 / 空间分布</button>
+              <button type="button" class="chip" data-val="图片与截图">图片与截图</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05 品牌与约束 -->
+        <div class="group g5">
+          <div class="group-title"><span class="bar"></span><span class="idx">05</span>品牌与约束</div>
+          <div class="field">
+            <label class="lab" for="brand">品牌元素<span class="hint">单位名称、Logo 位置、主色 hex、口号</span></label>
+            <input type="text" id="brand" placeholder="例：大连财经学院管理学院（封面落款，校徽左上角，主色 #2E5C8A）">
+          </div>
+          <div class="field">
+            <label class="lab" for="extra">特殊需求与禁忌<span class="hint">越具体越有效：一条禁忌胜过十个形容词</span></label>
+            <textarea id="extra" placeholder="例：不要圆角卡片堆叠、不要大面积渐变；第 5 页不放数据表；需现场投屏，后排必须看清；文件名用中文"></textarea>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== 右：可编辑提示词 ===== -->
+    <section class="panel preview-panel">
+      <div class="panel-head">
+        <span class="dot" style="background:var(--green)"></span>
+        <h2>提示词模板</h2>
+        <span class="pill auto" id="statePill">自动生成</span>
+        <span class="meta" id="charCount">0 字</span>
+        <div class="toolbar" style="margin-left:auto">
+          <button class="btn sm" type="button" id="btnRegen" title="用当前配置重新生成，覆盖手动修改">重新生成</button>
+          <button class="btn sm" type="button" id="btnDownload" title="下载为 Markdown 文件">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>
+            下载
+          </button>
+          <button class="btn primary sm" type="button" id="btnCopy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="copyLabel">一键复制</span>
+          </button>
+        </div>
+      </div>
+      <div class="edit-bar" id="editBar">
+        <span class="eb-ico">✎</span>
+        <span id="ebText">已进入手动编辑，后续表单改动不会覆盖当前内容。</span>
+        <button class="btn sm warn" type="button" id="btnOverwrite">用当前配置覆盖</button>
+      </div>
+      <textarea id="promptOut" spellcheck="false" aria-label="生成的提示词，可直接编辑"></textarea>
+      <div class="prompt-foot">
+        <span>文本可直接修改 · 复制与下载均以当前文本为准</span>
+        <span class="right" id="lineCount">0 行</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===== 模板说明 ===== -->
+  <details class="scheme">
+    <summary>这个模板为什么这样写（点击展开：结构、输出差异、页数算法、编辑规则）</summary>
+    <div class="scheme-body">
+      <div class="scheme-item">
+        <h4><span class="n">1</span>六段式骨架</h4>
+        <p>目标说明 → 页面结构 → 内容要求 → 设计规范 → 约束条件 → 期望输出。前两段定方向，中间三段定执行，最后一段定验收。<b>页面结构必须先成表</b>：页码、主题、要点、版式四列缺一列，回来的一定是一堆通用页。</p>
+      </div>
+      <div class="scheme-item">
+        <h4><span class="n">2</span>输出类型改写哪些段</h4>
+        <p><b>网页版</b>改写技术栈与交互段（Slidev、方向键、全屏注入、离线 dist）；<b>PPT</b> 写入画布 1280×720、安全边距 60px、页脚 y=670 与字号阶梯；<b>PDF</b> 补导出参数、字体嵌入、书签页码；<b>长图</b> 给宽度与分段规则。多选时按「同源多格式」组织，页码与标题必须逐一对齐。</p>
+      </div>
+      <div class="scheme-item">
+        <h4><span class="n">3</span>页数不注水的算法</h4>
+        <p>章节页固定 3 个（≤11 页档 2 个，≤7 页档 1 个），页数变化全部由正文吸收：<code>正文 = 总页数 − 封面 − 目录 − 章节页 − 封底</code>。这条算式会写进提示词，并要求超出时<b>拆页而不是压缩字号</b>，避免出现 12 页全是「成果延展展示」的重复项。</p>
+      </div>
+      <div class="scheme-item">
+        <h4><span class="n">4</span>可编辑的生成结果</h4>
+        <p>右侧是真正的编辑区：改动后进入「已手动编辑」状态，表单再改<b>不会覆盖</b>你的文字，只提示「配置已更新」；点「用当前配置覆盖」才重新生成。复制与下载都以当前文本为准，也可存成 <code>.md</code> 带走。</p>
+      </div>
+    </div>
+  </details>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+<button class="jump" type="button" id="btnJump">查看提示词 ↓</button>
+
+<script src="./data.js" defer></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
